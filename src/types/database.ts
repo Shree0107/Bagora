@@ -8,11 +8,9 @@
 
 export type UserRole = "customer" | "admin";
 export type OrderStatus = "pending" | "confirmed" | "paid" | "shipped" | "delivered" | "cancelled";
-/** "fr" only exists on orders placed before the India-only relaunch. */
-export type DbMarket = "fr" | "in";
+export type DbMarket = "in";
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled" | "refunded";
-/** "stripe" only exists on orders placed before the India-only relaunch. */
-export type PaymentProvider = "stripe" | "razorpay" | "cod";
+export type PaymentProvider = "razorpay" | "cod";
 export type ColourFamily =
   | "black"
   | "brown"
@@ -280,13 +278,11 @@ export type Database = {
           discount_cents: number;
           total_cents: number;
           currency: string;
-          stripe_session_id: string | null;
-          stripe_payment_intent_id: string | null;
           shipping_address: Json | null;
           paid_at: string | null;
           updated_at: string;
           market: DbMarket;
-          language: "en" | "fr";
+          language: "en";
           payment_provider: PaymentProvider | null;
           payment_status: PaymentStatus;
           payment_method: string | null;
@@ -312,7 +308,7 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
           market?: DbMarket;
-          language?: "en" | "fr";
+          language?: "en";
           payment_provider?: PaymentProvider | null;
           payment_status?: PaymentStatus;
           payment_method?: string | null;

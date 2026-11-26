@@ -62,7 +62,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                   </td>
                   <td className="py-3 pr-4 text-saddle">{p.categories?.name ?? "—"}</td>
                   <td className="py-3 pr-4 tabular-nums">
-                    {p.price_inr_paise === null ? <span className="text-muted">Not for sale</span> : formatMoney(p.price_inr_paise, "inr")}
+                    {p.price_inr_paise === null ? <span className="text-muted">Not for sale</span> : formatMoney(p.price_inr_paise)}
                   </td>
                   <td className={`py-3 pr-4 tabular-nums ${p.stock <= 3 ? "text-danger" : ""}`}>{p.stock}</td>
                   <td className="py-3 pr-4 text-xs">

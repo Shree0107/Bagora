@@ -85,7 +85,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
                         {count > 1 ? ` + ${count - 1} more` : ""}
                       </span>
                       <span className="tabular text-right text-[15px] text-espresso sm:text-left">
-                        {formatMoney(o.total_cents, o.currency)}
+                        {formatMoney(o.total_cents)}
                         {o.payment_provider === "cod" && <span className="text-sm text-muted"> · COD</span>}
                       </span>
                     </Link>

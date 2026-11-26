@@ -38,14 +38,12 @@ export function includedTax(total: number): number {
   return Math.round(total - total / (1 + MARKET.includedTaxRate));
 }
 
-export const PROVIDER_NAME = { razorpay: "Razorpay", cod: "Cash on Delivery", stripe: "Stripe" } as const;
+export const PROVIDER_NAME = { razorpay: "Razorpay", cod: "Cash on Delivery" } as const;
 
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
 const inrWhole = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-const eur = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
 
-/** 459000 -> "₹4,590" · 459050 -> "₹4,590.50". Old EUR orders still format in €. */
-export function formatMoney(minor: number, currency: string = "inr"): string {
-  if (currency.toLowerCase() === "eur") return eur.format(minor / 100);
+/** 459000 -> "₹4,590" · 459050 -> "₹4,590.50". Always INR. */
+export function formatMoney(minor: number): string {
   return (minor % 100 === 0 ? inrWhole : inr).format(minor / 100);
 }

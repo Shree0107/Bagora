@@ -10,7 +10,7 @@ type LocaleValue = {
   money: (minor: number) => string;
 };
 
-const value: LocaleValue = { t: translator(), money: (minor) => formatMoney(minor, "inr") };
+const value: LocaleValue = { t: translator(), money: (minor) => formatMoney(minor) };
 const LocaleContext = createContext<LocaleValue>(value);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {

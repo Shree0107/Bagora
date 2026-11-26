@@ -85,7 +85,6 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           {row("Customer", order.email)}
           {order.paid_at && row("Paid", formatDateTime(order.paid_at))}
           {order.razorpay_payment_id && row("Razorpay payment", <span className="font-mono text-xs">{order.razorpay_payment_id}</span>)}
-          {order.stripe_payment_intent_id && row("Stripe payment (old order)", <span className="font-mono text-xs">{order.stripe_payment_intent_id}</span>)}
         </dl>
       </aside>
     </div>

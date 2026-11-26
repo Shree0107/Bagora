@@ -29,9 +29,9 @@ export function parseShipping(json: Json | null): { name: string | null; phone: 
   return { name: obj.name ?? null, phone: obj.phone ?? null, lines };
 }
 
-/** Order details. Amounts are formatted in the order's own currency (old orders may be in €). */
+/** Order details. All amounts in ₹ (INR). */
 export function OrderSummary({ order, items }: Readonly<{ order: Order; items: OrderItem[] }>) {
-  const money = (minor: number) => formatMoney(minor, order.currency);
+  const money = (minor: number) => formatMoney(minor);
   const shipping = parseShipping(order.shipping_address);
   const provider = order.payment_provider ? PROVIDER_NAME[order.payment_provider] : null;
 
@@ -103,7 +103,7 @@ export function OrderSummary({ order, items }: Readonly<{ order: Order; items: O
           <div className="flex justify-between"><dt className="text-muted">Delivery</dt><dd>{order.shipping_cents === 0 ? "Free" : money(order.shipping_cents)}</dd></div>
           <div className="flex justify-between border-t border-line pt-2 text-lg"><dt>Total</dt><dd>{money(order.total_cents)}</dd></div>
           {order.tax_cents > 0 && (
-            <p className="text-[13px] text-muted">Includes {order.currency === "inr" ? "GST" : "VAT"} of {money(order.tax_cents)}.</p>
+            <p className="text-[13px] text-muted">Includes GST of {money(order.tax_cents)}.</p>
           )}
         </dl>
       </div>

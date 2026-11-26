@@ -21,7 +21,7 @@ export default async function AdminHomePage() {
     { label: "Colours low on stock (≤ 3)", value: String(lowStock.count ?? 0), href: "/admin/products" },
     { label: "Orders to ship", value: String(toShip.count ?? 0), href: "/admin/orders?status=paid" },
     { label: "Unhandled messages", value: String(messages.count ?? 0), href: "/admin/messages" },
-    { label: "Revenue received", value: formatMoney(received, "inr"), href: "/admin/orders" },
+    { label: "Revenue received", value: formatMoney(received), href: "/admin/orders" },
   ];
 
   return (

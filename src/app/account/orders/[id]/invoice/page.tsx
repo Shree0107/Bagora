@@ -27,7 +27,7 @@ export default async function InvoicePage({ params }: PageProps<"/account/orders
   if (!order || order.currency !== "inr" || order.status === "cancelled" || order.status === "pending") notFound();
 
   const buyer = parseShipping(order.shipping_address);
-  const money = (n: number) => formatMoney(n, "inr");
+  const money = (n: number) => formatMoney(n);
   const taxable = order.total_cents - order.tax_cents;
   const ratePct = Math.round(MARKET.includedTaxRate * 100);
 

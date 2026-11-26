@@ -76,7 +76,7 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
                 <td className="py-3 pr-4 text-muted">{formatDateTime(o.created_at)}</td>
                 <td className="py-3 pr-4 text-espresso">{o.email}</td>
                 <td className="tabular py-3 pr-4">{o.order_items.reduce((s, i) => s + i.quantity, 0)}</td>
-                <td className="tabular py-3 pr-4">{formatMoney(o.total_cents, o.currency)}</td>
+                <td className="tabular py-3 pr-4">{formatMoney(o.total_cents)}</td>
                 <td className="py-3 pr-4 text-muted">
                   {o.payment_provider ? PROVIDER_NAME[o.payment_provider] : "—"} · {o.payment_status}
                 </td>
