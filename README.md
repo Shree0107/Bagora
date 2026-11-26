@@ -1,51 +1,55 @@
-# HouseOfSV
+# VÉRANE
 
-An online handbag store built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Supabase** (database, auth and storage), **Stripe Checkout** (France) and **Razorpay** (India).
+**Véritablement vôtre.** An online store for genuine leather handbags crafted in India: totes, crossbody, shoulder and work bags, priced in ₹ with GST included.
 
-👉 **First time? Follow [SETUP.md](./SETUP.md)** for step-by-step setup, deployment and going live.
+Built with **Next.js 16** (App Router) · **Supabase** (Postgres, Auth, Storage, Row Level Security) · **Razorpay** + **Cash on Delivery** · **Tailwind CSS v4** · **GSAP** · **Sentry**.
+
+➡️ **Setting it up or deploying? See [SETUP.md](SETUP.md).**
 
 ## Features
 
-- Two shopping destinations: 🇫🇷 France (EUR, French/English, Stripe) and 🇮🇳 India (INR, English, Razorpay), with strict delivery-address rules per country
-- Home page, all-products page and category pages, with price/stock filters and sorting
-- Product pages with gallery and stock levels
-- A cart that works for guests and syncs to the account after login
-- Server-side prices, shipping and address validation; Stripe Checkout (France) and Razorpay (India), with payments verified on the server and by signed webhooks
-- Sign up, log in, log out, forgot/reset password, and an account page with order history
-- Admin area (role-based): add, edit and delete products, upload images, view orders and update their status
-- Row Level Security on every table
+- **Shop:**
+  - categories, plus filters for colour, price and in-stock, and sorting;
+  - product pages with a zoomable gallery, colour swatches, size and "what fits", leather and care guide;
+  - verified-buyer reviews and "Complete the look".
+- **Colour variants** with stock per colour. Sold-out colours stay visible as "Back soon".
+- **Bag and checkout:**
+  - the bag works for guests and syncs to the account on sign-in;
+  - Indian address checks (PIN code ↔ state, +91 mobile);
+  - **pay online with 5% off** (UPI, cards, netbanking, wallets) or **Cash on Delivery**.
+- **Payments are verified server-side:** Razorpay signature checks, amount re-checks, and a webhook; checkout is idempotent.
+- **Accounts:** order history with a status timeline, a GST invoice (once the GST settings are set), and order tracking by order number and email.
+- **Admin:** products, colours and stock, photos, orders (ship, cancel with automatic restock, mark COD cash collected), review moderation, contact messages and newsletter.
+- **Content:** Our story, Contact & FAQ, Shipping & returns, Privacy, Terms, a 404 page, and a WhatsApp button.
+- **SEO and performance:**
+  - metadata and Open Graph;
+  - Product, Breadcrumb and Organization JSON-LD;
+  - sitemap and robots;
+  - AVIF/WebP images with lazy loading.
+- **Security:** CSP and security headers, rate limiting, RLS on every table, no customer data sent to monitoring.
 
-## Quick start
+## Project map
 
-```bash
-npm install
-cp .env.example .env.local   # then fill in the values (see SETUP.md)
-npm run dev
+```
+src/app/            Pages and API routes (shop, products, cart, checkout, account, admin, api/checkout, api/razorpay)
+src/components/     UI by area: layout, home, product, cart, checkout, order, content, admin, ui
+src/lib/            Data access, cart, payments, Razorpay, config, markets (₹/GST), shipping, address rules, actions
+src/types/          Database types
+supabase/           SQL migrations: run 01 → 09 in order
+scripts/            Image optimisation and brand-asset generation
+images/             Source product photos (optimised into public/products)
 ```
 
-## Project structure
+## Scripts
 
-```
-supabase/                 SQL to run in the Supabase SQL Editor (01 → 04)
-public/products/          Sample product images (served by the app)
-src/
-  proxy.ts                Refreshes the auth session, protects /account and /admin
-  app/                    Pages and routes (App Router)
-    api/checkout/         Creates the order + Stripe Checkout session
-    api/stripe/webhook/   Confirms payments from Stripe
-    admin/                Admin pages (role-guarded)
-  components/             UI components (layout, product, cart, order, admin, ui)
-  lib/
-    supabase/             Supabase clients (server, admin/secret, proxy)
-    cart/                 Guest cart store + cart Server Actions
-    data/catalog.ts       Product and category queries
-    auth.ts               getCurrentUser / requireUser / requireAdmin
-    auth-actions.ts       Login, sign-up, password Server Actions
-    admin-actions.ts      Admin Server Actions
-    config.ts             Store settings (currency, shipping countries…)
-  types/database.ts       Database types
-```
+| Command | |
+|---|---|
+| `npm run dev` | Local development at http://localhost:3000 |
+| `npm run build` / `npm start` | Production build / run |
+| `npm run typecheck` · `npm run lint` | Checks |
+| `npm run images` | Optimise source photos → `public/products/*.webp` |
+| `npm run brand` | Regenerate icons and the social-share image |
 
-## Theme
+## Design
 
-Colours are Tailwind theme tokens in [`src/app/globals.css`](./src/app/globals.css) (`cream`, `ivory`, `sand`, `tan`, `cognac`, `saddle`, `espresso`, `muted`). Change a hex value there and the whole site updates.
+The visual system (palette, type, components) is recorded in [DESIGN.md](DESIGN.md), and the product context in [PRODUCT.md](PRODUCT.md). Colours and fonts live in `src/app/globals.css` (`@theme`) and `src/app/layout.tsx`.
