@@ -109,27 +109,41 @@ export function Gallery({ images, name }: Readonly<{ images: Img[]; name: string
 
 /** Hover to magnify (2×), following the pointer. Click opens the full zoom. */
 function Magnifier({ img, name, onOpen }: Readonly<{ img: Img; name: string; onOpen: () => void }>) {
-  const [origin, setOrigin] = useState<string | null>(null);
+  // The zoom follows the pointer by writing straight to the image's style
+  // (no React re-render per mouse move).
+  const imgRef = useRef<HTMLImageElement>(null);
+  const frame = useRef(0);
   return (
     <button
       type="button"
       onClick={onOpen}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
-        setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        cancelAnimationFrame(frame.current);
+        frame.current = requestAnimationFrame(() => {
+          const el = imgRef.current;
+          if (!el) return;
+          el.style.transformOrigin = `${x}% ${y}%`;
+          el.style.transform = "scale(1.8)";
+        });
       }}
-      onMouseLeave={() => setOrigin(null)}
+      onMouseLeave={() => {
+        cancelAnimationFrame(frame.current);
+        if (imgRef.current) imgRef.current.style.transform = "";
+      }}
       className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-ivory-deep"
       aria-label={`Open full-screen zoom of ${img.alt || name}`}
     >
       <Image
+        ref={imgRef}
         src={img.url}
         alt={img.alt || name}
         fill
         priority
         sizes="(min-width: 1024px) 50vw, 100vw"
-        className="object-cover transition-transform duration-500 ease-out"
-        style={origin ? { transform: "scale(1.8)", transformOrigin: origin } : undefined}
+        className="object-cover transition-transform duration-500 ease-out motion-reduce:transition-none"
       />
       <span className="plate-label absolute right-4 bottom-4 flex items-center gap-2 bg-ivory/90 px-3 py-2 text-espresso opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <ZoomIcon size={16} /> Zoom
