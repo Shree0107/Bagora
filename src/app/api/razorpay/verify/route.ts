@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ status }, { status: status === "failed" ? 402 : 200 });
   } catch (err) {
     console.error(`Razorpay verify failed for order ${order.id}:`, err instanceof Error ? err.message : "unknown");
+    Sentry.captureException(err, { tags: { area: "razorpay-verify" }, extra: { orderId: order.id } });
     return NextResponse.json({ error: "verify_failed" }, { status: 502 });
   }
 }

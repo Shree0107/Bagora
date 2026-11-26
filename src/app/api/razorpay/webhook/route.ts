@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
 import { verifyWebhookSignature } from "@/lib/razorpay";
 import { confirmRazorpayPayment, markPaymentFailed } from "@/lib/payments";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -26,6 +27,7 @@ export async function POST(request: Request) {
   const body = await request.text();
   if (!signature || !verifyWebhookSignature(body, signature)) {
     console.error("Razorpay webhook signature verification failed");
+    Sentry.captureMessage("Razorpay webhook signature verification failed", "warning");
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
@@ -60,6 +62,7 @@ export async function POST(request: Request) {
     }
   } catch (err) {
     console.error(`Razorpay webhook ${event.event} failed:`, err instanceof Error ? err.message : "unknown");
+    Sentry.captureException(err, { tags: { area: "razorpay-webhook", event: event.event } });
     return NextResponse.json({ error: "Webhook handler failed" }, { status: 500 });
   }
 

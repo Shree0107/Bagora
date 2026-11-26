@@ -19,6 +19,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // All pages except static files, images and the payment webhook.
-    "/((?!_next/static|_next/image|favicon.ico|api/razorpay/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|api/razorpay/webhook|monitoring|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)",
   ],
 };

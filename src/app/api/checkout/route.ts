@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -190,6 +191,9 @@ export async function POST(request: Request) {
   if (paymentMethod === "cod") {
     const { error } = await admin.rpc("place_cod_order", { p_order_id: order.id });
     if (error) {
+      if (!error.message.includes("insufficient_stock")) {
+        Sentry.captureException(new Error(`place_cod_order failed: ${error.message}`), { tags: { area: "checkout-cod" } });
+      }
       await admin.from("orders").delete().eq("id", order.id);
       const stock = error.message.includes("insufficient_stock");
       return fail({ error: stock ? t("checkout.stockChanged") : t("auth.err.generic"), code: stock ? "stock" : "cod_error" }, stock ? 409 : 500);
@@ -209,6 +213,7 @@ export async function POST(request: Request) {
     return NextResponse.json(razorpayPayload({ ...order, razorpay_order_id: rzpOrder.id }, user.email));
   } catch (err) {
     console.error(`razorpay order error for ${order.id}:`, err instanceof Error ? err.message : "unknown");
+    Sentry.captureException(err, { tags: { area: "checkout-razorpay" } });
     await admin.from("orders").delete().eq("id", order.id);
     return fail({ error: t("auth.err.generic"), code: "provider_error" }, 502);
   }
