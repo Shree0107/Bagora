@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { InstagramIcon } from "./Icons";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
+import { NotOnHome } from "./NotOnHome";
 import { INSTAGRAM_HANDLE, STORE_TAGLINE, STORE_TAGLINE_EN } from "@/lib/config";
 import { getCategories } from "@/lib/data/catalog";
 
@@ -22,9 +23,12 @@ export async function Footer() {
             <Logo className="text-[30px] text-gilt" />
             <p className="mt-5 font-display text-2xl text-ivory italic">{STORE_TAGLINE}</p>
             <p className="mt-1 text-sm text-sage">{STORE_TAGLINE_EN}. Genuine leather handbags, crafted in India.</p>
-            <div className="mt-8 max-w-sm">
-              <NewsletterForm tone="dark" source="footer" />
-            </div>
+            {/* The home page has its own sign-up section; one form per page. */}
+            <NotOnHome>
+              <div className="mt-8 max-w-sm">
+                <NewsletterForm tone="dark" source="footer" />
+              </div>
+            </NotOnHome>
           </div>
 
           <nav aria-label="Shop">

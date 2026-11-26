@@ -497,7 +497,7 @@ insert into public.categories (name, slug, description, image_url, sort_order) v
   ('Totes',      'totes',     'Structured and roomy, for the days that carry everything.',            '/products/heritage-leather-tote-1.webp', 1),
   ('Crossbody',  'crossbody', 'Light and hands-free, with only what matters close at hand.',           '/products/saddle-crossbody-1.webp',      2),
   ('Shoulder',   'shoulder',  'Soft silhouettes that sit naturally under the arm.',                    '/products/cherry-charm-shoulder-bag-1.webp', 3),
-  ('Work Bags',  'work-bags', 'Briefcases and backpacks in genuine leather, made for the working week.', '/products/city-leather-backpack-2.webp',  4)
+  ('Work Bags',  'work-bags', 'Briefcases and backpacks in genuine leather, made for the working week.', '/products/city-leather-backpack-1.webp',  4)
 on conflict (slug) do update
 set name        = excluded.name,
     description = excluded.description,

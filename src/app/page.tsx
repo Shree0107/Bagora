@@ -5,16 +5,18 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ProductImage } from "@/components/product/ProductImage";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
-import { InstagramIcon } from "@/components/layout/Icons";
+import { ArrowIcon, InstagramIcon } from "@/components/layout/Icons";
 import { getCategories, getFeaturedProducts, slugColour } from "@/lib/data/catalog";
 import { formatMoney, priceFor } from "@/lib/markets";
 import { INSTAGRAM_HANDLE, STORE_TAGLINE } from "@/lib/config";
 
 const HERO = "/products/hero-1.webp";
+/** The bag shown in the window photograph (not repeated as the signature piece). */
+const HERO_PRODUCT = "city-leather-backpack";
 
 /** The Instagram grid shows our own photographs and links to the account (no API). */
 const GRAM = [
-  { src: "/products/city-leather-backpack-2.webp", alt: "The Cité Backpack, worn" },
+  { src: "/products/buckle-slouch-tote-1.webp", alt: "The Boucle Tote in bordeaux" },
   { src: "/products/heritage-leather-tote-1.webp", alt: "The Héritage Tote in bordeaux" },
   { src: "/products/cherry-charm-shoulder-bag-1.webp", alt: "The Cerise Shoulder Bag" },
   { src: "/products/city-leather-backpack-3.webp", alt: "Gold-tone zips on pebbled leather" },
@@ -22,7 +24,7 @@ const GRAM = [
   { src: "/products/blush-charm-shoulder-bag-1.webp", alt: "The Poudre Shoulder Bag in crème" },
 ];
 
-// ⚠️ Owner to confirm: describe your workshop's real process here.
+// Confirmed by the owner (2026-11-26) as accurate.
 const STAGES = [
   { name: "Cut", text: "Each panel is cut from genuine leather, chosen for the part of the bag it becomes." },
   { name: "Stitch", text: "Seams are stitched to hold their line through years of everyday use." },
@@ -32,8 +34,8 @@ const STAGES = [
 
 export default async function HomePage() {
   const [categories, featured] = await Promise.all([getCategories(), getFeaturedProducts(4)]);
-  // The signature piece: the featured bag with the most photographs.
-  const signature = [...featured].sort((a, b) => b.product_images.length - a.product_images.length)[0];
+  // The signature piece: a featured bag other than the one in the window photograph.
+  const signature = featured.find((p) => p.slug !== HERO_PRODUCT) ?? featured[0];
   const signaturePrice = signature ? priceFor(signature) : null;
 
   return (
@@ -127,8 +129,8 @@ export default async function HomePage() {
             <div className={`${container} grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16`}>
               <Link href={`/products/${signature.slug}`} className="group block lg:col-span-6">
                 <ProductImage
-                  src={signature.product_images[1]?.url ?? signature.product_images[0]?.url ?? null}
-                  alt={signature.product_images[1]?.alt ?? signature.name}
+                  src={signature.product_images[0]?.url ?? null}
+                  alt={signature.product_images[0]?.alt ?? signature.name}
                   sizes="(min-width: 1024px) 45vw, 100vw"
                 />
               </Link>
@@ -177,9 +179,7 @@ export default async function HomePage() {
                   <ProductImage src={c.image_url} alt={c.name} sizes="(min-width: 1024px) 22vw, 45vw" />
                   <div className="mt-4 flex items-baseline justify-between gap-3 border-b border-line pb-3 transition-colors group-hover:border-forest">
                     <h3 className="font-display text-[22px] text-espresso sm:text-[26px]">{c.name}</h3>
-                    <span aria-hidden className="text-gilt-ink transition-transform duration-500 group-hover:translate-x-1">
-                      →
-                    </span>
+                    <ArrowIcon className="shrink-0 text-gilt-ink transition-transform duration-500 group-hover:translate-x-1" />
                   </div>
                   <p className="mt-2 hidden text-sm text-muted sm:block">{c.description}</p>
                 </Link>
@@ -202,7 +202,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="mx-auto mt-10 max-w-7xl lg:px-10">
-              <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] sm:gap-6 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0">
+              <ul className="flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 sm:scroll-px-6 pb-4 [scrollbar-width:thin] sm:gap-6 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0">
                 {featured.map((p) => (
                   <li key={p.id} className="w-[72vw] shrink-0 snap-start sm:w-[40vw] lg:w-auto">
                     <ProductCard product={p} sizes="(min-width: 1024px) 22vw, 72vw" />

@@ -108,7 +108,6 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
         <ProductView
           productId={product.id}
           name={product.name}
-          categoryName={product.categories?.name ?? null}
           price={price}
           images={product.product_images.map((i) => ({ id: i.id, url: i.url, alt: i.alt, variant_id: i.variant_id }))}
           variants={product.product_variants.map((v) => ({

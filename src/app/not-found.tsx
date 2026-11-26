@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { button, container } from "@/components/ui/styles";
 import { getCategories } from "@/lib/data/catalog";
+import { ArrowIcon } from "@/components/layout/Icons";
 
 export default async function NotFound() {
   const categories = await getCategories().catch(() => []);
@@ -22,7 +23,7 @@ export default async function NotFound() {
               {categories.map((c) => (
                 <li key={c.id} className="border-b border-line">
                   <Link href={`/shop/${c.slug}`} className="flex min-h-14 items-center justify-between font-display text-2xl text-espresso hover:text-forest">
-                    {c.name} <span aria-hidden className="text-gilt-ink">→</span>
+                    {c.name} <ArrowIcon className="text-gilt-ink" />
                   </Link>
                 </li>
               ))}

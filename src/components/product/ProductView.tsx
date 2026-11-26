@@ -19,7 +19,6 @@ type Variant = { id: string; colour_name: string; colour_hex: string; stock: num
 export function ProductView({
   productId,
   name,
-  categoryName,
   price,
   images,
   variants,
@@ -30,7 +29,6 @@ export function ProductView({
 }: Readonly<{
   productId: string;
   name: string;
-  categoryName: string | null;
   price: number | null;
   images: Img[];
   variants: Variant[];
@@ -62,8 +60,7 @@ export function ProductView({
 
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          {categoryName && <p className="text-[15px] text-muted">{categoryName}</p>}
-          <h1 className="mt-1 font-display text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.02] text-espresso">{name}</h1>
+          <h1 className="font-display text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.02] text-espresso">{name}</h1>
 
           {rating && (
             <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-muted hover:text-espresso">
