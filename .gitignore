@@ -50,3 +50,6 @@ Thumbs.db
 # supabase cli local state
 supabase/.temp
 supabase/.branches
+
+# Impeccable working captures (not source)
+.impeccable/review*/

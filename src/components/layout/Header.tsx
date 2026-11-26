@@ -27,7 +27,7 @@ export async function Header({ isLoggedIn, isAdmin }: Readonly<{ isLoggedIn: boo
         Skip to content
       </a>
       <div className="moulding h-[5px]" aria-hidden />
-      <div className="mx-auto grid h-20 w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 transition-[height] duration-500 ease-[var(--ease-out-quint)] group-data-[compact]/sign:h-14 sm:px-6 lg:h-[104px] lg:px-10 lg:group-data-[compact]/sign:h-16">
+      <div className="mx-auto grid h-20 w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-3 transition-[height] duration-500 motion-reduce:transition-none ease-[var(--ease-out-quint)] group-data-[compact]/sign:h-14 sm:px-6 lg:h-[104px] lg:px-10 lg:group-data-[compact]/sign:h-16">
         <div className="flex items-center gap-8">
           <MobileMenu
             shelves={shelves}
@@ -44,25 +44,17 @@ export async function Header({ isLoggedIn, isAdmin }: Readonly<{ isLoggedIn: boo
             <Link href="/shop" className={navLink}>
               Shop
             </Link>
-            <Link href="/our-story" className={`${navLink} 2xl:hidden`}>
+            <Link href="/our-story" className={navLink}>
               Our story
             </Link>
-            {shelves.map((s) => (
-              <Link key={s.href} href={s.href} className={`${navLink} hidden 2xl:inline`}>
-                {s.label}
-              </Link>
-            ))}
           </nav>
         </div>
 
         <Link href="/" aria-label="VÉRANE, home" className="px-2 text-gilt">
-          <Logo className="origin-center text-[34px] transition-transform duration-500 ease-[var(--ease-out-quint)] group-data-[compact]/sign:scale-[0.68] sm:text-[40px] lg:text-[48px] lg:group-data-[compact]/sign:scale-[0.62]" />
+          <Logo className="origin-center text-[34px] transition-transform duration-500 motion-reduce:transition-none ease-[var(--ease-out-quint)] group-data-[compact]/sign:scale-[0.68] sm:text-[40px] lg:text-[48px] lg:group-data-[compact]/sign:scale-[0.62]" />
         </Link>
 
         <div className="flex items-center justify-end gap-5 lg:gap-7">
-          <Link href="/our-story" className={`${navLink} hidden 2xl:inline`}>
-            Our story
-          </Link>
           {isAdmin && (
             <Link href="/admin" className={`${navLink} hidden lg:inline`}>
               Admin

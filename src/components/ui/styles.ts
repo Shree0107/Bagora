@@ -25,7 +25,7 @@ export const textLink =
 
 /** Field look without a width (combine with w-24, w-auto, …). */
 export const inputBase =
-  "min-h-12 border border-line bg-white/60 px-4 py-3 text-[15px] text-espresso placeholder:text-muted/80 transition-colors focus:border-forest focus:bg-white focus:outline-none focus-visible:outline-none";
+  "min-h-12 border border-line bg-white/60 px-4 py-3 text-[15px] text-espresso placeholder:text-muted transition-colors focus:border-forest focus:bg-white focus:outline-none focus-visible:outline-none";
 
 /** Full-width field (forms). */
 export const input = `w-full ${inputBase}`;

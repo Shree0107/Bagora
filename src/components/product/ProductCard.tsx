@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductImage } from "./ProductImage";
 import { formatMoney, priceFor } from "@/lib/markets";
-import { slugColour } from "@/lib/data/catalog";
 import type { ProductWithImages } from "@/types/database";
 
 /**
@@ -45,23 +44,23 @@ export function ProductCard({
       <div className="mt-1 flex items-center justify-between gap-3">
         {price !== null && <p className="tabular text-[15px] text-espresso">{formatMoney(price)}</p>}
         {variants.length > 1 && (
-          <ul className="flex items-center gap-1.5" aria-label={`${variants.length} colours`}>
+          <p className="flex items-center gap-1.5">
+            <span className="sr-only">Available in {variants.length} colours: {variants.map((v) => v.colour_name).join(", ")}</span>
             {variants.slice(0, 4).map((v) => (
-              <li key={v.id}>
-                <Link
-                  href={`${href}?colour=${slugColour(v.colour_name)}`}
-                  aria-label={`${product.name} in ${v.colour_name}${v.stock <= 0 ? ", back soon" : ""}`}
-                  className="relative block h-4 w-4 border border-espresso/20"
-                  style={{ backgroundColor: v.colour_hex }}
-                >
-                  {v.stock <= 0 && (
-                    <span aria-hidden className="absolute inset-0 bg-[linear-gradient(135deg,transparent_45%,var(--color-ivory)_45%,var(--color-ivory)_55%,transparent_55%)]" />
-                  )}
-                </Link>
-              </li>
+              <span
+                key={v.id}
+                aria-hidden
+                title={v.colour_name}
+                className="relative block h-3.5 w-3.5 border border-espresso/20"
+                style={{ backgroundColor: v.colour_hex }}
+              >
+                {v.stock <= 0 && (
+                  <span className="absolute inset-0 bg-[linear-gradient(135deg,transparent_45%,var(--color-ivory)_45%,var(--color-ivory)_55%,transparent_55%)]" />
+                )}
+              </span>
             ))}
-            {variants.length > 4 && <li className="text-[12px] text-muted">+{variants.length - 4}</li>}
-          </ul>
+            {variants.length > 4 && <span aria-hidden className="text-[12px] text-muted">+{variants.length - 4}</span>}
+          </p>
         )}
         {variants.length === 1 && <p className="text-[13px] text-muted">{variants[0].colour_name}</p>}
       </div>

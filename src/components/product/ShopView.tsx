@@ -38,6 +38,7 @@ export async function ShopView({
             bands={PRICE_BANDS.map((b) => ({ id: b.id, label: b.label }))}
             count={products.length}
           >
+            <h2 className="sr-only">{category?.name ?? "All bags"}: products</h2>
             <ProductGrid
               products={products}
               empty={
