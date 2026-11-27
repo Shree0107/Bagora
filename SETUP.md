@@ -110,8 +110,12 @@ In **SQL Editor → New query**, paste each file's **entire** contents and click
 | 7 | `supabase/07_verane.sql` | VÉRANE: colour variants, product details, COD, prepaid discount, reviews, newsletter, contact, Work Bags, sample prices |
 | 8 | `supabase/08_remove_france.sql` | India-only: removes the old France/EUR/Stripe data and columns |
 | 9 | `supabase/09_restock_on_cancel.sql` | Puts stock back when an order is cancelled |
+| 10 | `supabase/10_products_price_check.sql` | Prices can never be negative |
+| 11 | `supabase/11_apply_order_stock_row_locks.sql` | Two orders can never both take the last piece |
 
-All files are safe to run again. ⚠️ Always run them **in order**: on a new project run 1→9; on an existing one, run only the ones not yet applied.
+All files are safe to run again. ⚠️ Always run them **in order**: on a new project run 1→11; on an existing one, run only the ones not yet applied.
+
+**Tracking what has run:** from file 10 onwards, changes are also recorded in Supabase's migration history (**Database → Migrations**). For a complete history, you can baseline the whole schema once with the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started): `npx supabase login`, then `npx supabase link --project-ref <your-ref>` (asks for the database password), then `npx supabase db pull`. That writes the current schema to `supabase/migrations/`; put future changes there.
 
 **Check:** in **Table Editor**, `categories` has 4 rows (Totes, Crossbody, Shoulder, Work Bags), `product_variants` exists, and no table shows "RLS disabled".
 
@@ -323,7 +327,7 @@ No customer data is sent: cookies, headers, user info and request bodies are all
 |---|---|
 | "VÉRANE is almost ready" page | Supabase variables are missing in `.env.local` / Vercel. Restart or redeploy after adding them. |
 | Shop is empty | The SQL files weren't run (section 4b), products are hidden (*Visible in shop* off), or they have no price. |
-| `column … does not exist` / `relation "product_variants" does not exist` | A migration is missing. Run the next SQL file in order (07, 08, 09). |
+| `column … does not exist` / `relation "product_variants" does not exist` | A migration is missing. Run the next SQL file in order (07 → 11). |
 | "Pay online" is greyed out | Razorpay variables are missing. COD still works. |
 | Payment succeeded but order still "Awaiting payment" | Check the Razorpay webhook URL and secret, and the webhook's delivery logs in Razorpay. Errors also appear in Sentry. |
 | Sign-up email never arrives | Set up custom SMTP (section 4e) and check spam. |

@@ -18,10 +18,10 @@ None. No data-integrity or security failure was found in live data or RLS.
 
 | # | Problem | Data / app affected? | Fix | Rollback | Lock / downtime |
 |---|---|---|---|---|---|
-| **D1** | `products.price_inr_paise` has **no `>= 0` check** in the live DB (05 declared it; drift) | No / No | `001_products_price_check.sql` | drop constraint | instant (7 rows) |
-| **D2** | **Oversell race**: `apply_order_stock` checks stock without locking variant rows, so two simultaneous COD orders for the last piece both succeed and stock silently floors at 0 | No / No (same function signature) | `006_apply_order_stock_row_locks.sql` | restores the captured live body | row locks during one checkout |
-| **S1** | Leaked-password protection is off | No / No | Dashboard: Auth → Email → *Prevent use of leaked passwords* | toggle off | none |
-| **M1** | No migration tracking: `supabase_migrations` is empty and files are run by hand | No / No | Adopt the Supabase CLI: `supabase link`, `supabase db pull` to baseline, then put future changes in `supabase/migrations/` | n/a | none |
+| **D1** ✅ APPLIED 2026-11-27 (`supabase/10_…`) | `products.price_inr_paise` has **no `>= 0` check** in the live DB (05 declared it; drift) | No / No | `001_products_price_check.sql` | drop constraint | instant (7 rows) |
+| **D2** ✅ APPLIED 2026-11-27 (`supabase/11_…`) | **Oversell race**: `apply_order_stock` checks stock without locking variant rows, so two simultaneous COD orders for the last piece both succeed and stock silently floors at 0 | No / No (same function signature) | `006_apply_order_stock_row_locks.sql` | restores the captured live body | row locks during one checkout |
+| **S1** ⏳ owner to enable (Pro plan) | Leaked-password protection is off | No / No | Dashboard: Auth → Email → *Prevent use of leaked passwords* | toggle off | none |
+| **M1** ✅ started 2026-11-27 (Supabase migration history; CLI baseline optional, see SETUP.md 4b) | No migration tracking: `supabase_migrations` is empty and files are run by hand | No / No | Adopt the Supabase CLI: `supabase link`, `supabase db pull` to baseline, then put future changes in `supabase/migrations/` | n/a | none |
 
 ## P2: maintainability, security hardening, performance
 
