@@ -1,5 +1,5 @@
 /**
- * VÉRANE sells in India only: INR, English, Razorpay + Cash on Delivery.
+ * YALUNE sells in India only: INR, English, Razorpay + Cash on Delivery.
  * Safe to import on server AND client.
  *
  * Prices are stored in products.price_inr_paise (INR paise, GST included).

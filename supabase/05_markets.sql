@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 05_markets.sql
+-- YALUNE — 05_markets.sql
 -- France (EUR, Stripe) + India (INR, Razorpay) markets.
 -- Run AFTER 01–04, BEFORE deploying the code that uses it. Safe to re-run.
 --

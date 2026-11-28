@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 import { InstagramIcon } from "./Icons";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { NotOnHome } from "./NotOnHome";
-import { INSTAGRAM_HANDLE, STORE_TAGLINE, STORE_TAGLINE_EN } from "@/lib/config";
+import { INSTAGRAM_HANDLE, STORE_ORIGIN_LINE, STORE_TAGLINE } from "@/lib/config";
 import { getCategories } from "@/lib/data/catalog";
 
 const link = "text-sage transition-colors hover:text-gilt-pale";
@@ -22,7 +22,7 @@ export async function Footer() {
           <div>
             <Logo className="text-[30px] text-gilt" />
             <p className="mt-5 font-display text-2xl text-ivory italic">{STORE_TAGLINE}</p>
-            <p className="mt-1 text-sm text-sage">{STORE_TAGLINE_EN}. Genuine leather handbags, crafted in India.</p>
+            <p className="mt-2 text-sm text-sage">YALUNE · {STORE_ORIGIN_LINE}</p>
             {/* The home page has its own sign-up section; one form per page. */}
             <NotOnHome>
               <div className="mt-8 max-w-sm">
@@ -80,7 +80,7 @@ export async function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-gilt/30 pt-6 text-[13px] text-sage sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} VÉRANE. Prices in ₹, GST included.</p>
+          <p>© {year} YALUNE. Prices in ₹, GST included.</p>
           <ul className="flex gap-6">
             <li><Link href="/privacy" className={link}>Privacy</Link></li>
             <li><Link href="/terms" className={link}>Terms</Link></li>

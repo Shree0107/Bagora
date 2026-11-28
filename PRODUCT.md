@@ -10,10 +10,10 @@ web
 Women aged 25–40 in India who want a genuine leather handbag that feels like a high-end leather house at an attainable price. Most of them browse and buy on their phones, often in short sessions (commute, evening scroll, an Instagram link). They compare finish, size ("will my laptop fit?") and trust signals (returns, secure payment, COD) before buying.
 
 ## Product Purpose
-VÉRANE is a direct-to-consumer online store for its own genuine-leather handbags. Visitors discover the brand, browse by category (Tote, Crossbody, Shoulder, Work Bags), choose a colour, and buy with Razorpay (UPI, cards, netbanking, wallets) or Cash on Delivery. Success means a visitor quickly believes the bags are genuinely premium and checks out confidently on mobile.
+YALUNE is a direct-to-consumer online store for its own genuine-leather handbags. Visitors discover the brand, browse by category (Tote, Crossbody, Shoulder, Work Bags), choose a colour, and buy with Razorpay (UPI, cards, netbanking, wallets) or Cash on Delivery. Success means a visitor quickly believes the bags are genuinely premium and checks out confidently on mobile.
 
 ## Positioning
-Quiet, affordable luxury: genuine leather handbags crafted in India, priced ₹3,000–6,000 (inclusive of GST). The name comes from the French "véritable" (genuine), and the tagline is "Véritablement vôtre" (Truly yours). Genuine leather and honest craft at this price, told with restraint, is the position.
+Quiet, affordable luxury: genuine leather handbags imagined in Paris and crafted in India, priced ₹3,000–6,000 (inclusive of GST). The name joins "Yaazh", the ancient Tamil harp, and "Lune", the moon in French: the harmony of Tamil craftsmanship and Parisian elegance. Tagline: "The quiet beauty of individuality." Genuine leather and patient craft at this price, told with restraint, is the position.
 
 ## Operating Context
 - Market: India only. Prices in INR, GST-inclusive. English only.
@@ -29,11 +29,15 @@ Quiet, affordable luxury: genuine leather handbags crafted in India, priced ₹3
 - Undecided: the WhatsApp number, the GSTIN, legal name and business address for invoices, final prices, and legal text for the privacy and terms pages.
 
 ## Brand Commitments
-- Name **VÉRANE**, written in uppercase with the accent. The wordmark is "VÉRANE" alone, in Cormorant Garamond. **No "Paris" anywhere**: not in the logo, signage, story or sections (owner decision, 2026-11-24). The Instagram handle @laveraneparis is the only exception, because it is the real account name.
-- Tagline: "Véritablement vôtre" (Truly yours).
+- Name **YALUNE** (new name since 2026-11-28): uppercase "YALUNE" in the logo and headings, "Yalune" in running sentences. The wordmark is "YALUNE" alone, in Cormorant Garamond.
+- Origin line: "Imagined in Paris, crafted in India." (Owner decision 2026-11-28; this reverses the 2026-11-24 "no Paris anywhere" rule.)
+- The Our Story page text is owner-written (2026-11-28) and must not be altered or extended with invented facts, people, dates or awards.
+- The Instagram handle @laveraneparis is the real account name and stays until the owner renames it.
+- Tagline: "The quiet beauty of individuality."
+- Recurring motif: a thin crescent-moon line (from "Lune").
 - Colours made binding by the owner: deep forest green #1F3A2E, champagne gold #C9A96E, warm ivory #F5F1EB, and espresso #3B2A20 for text.
 - Fonts: Cormorant Garamond for headings and the logo (uppercase, wide tracking), with a clean, refined sans for body text.
-- Feel: calm, elegant and editorial, like a high-end leather house (a French name and tagline, but no Paris claims). Not flashy, not a generic template. Lots of whitespace, large product images, and only subtle motion (fades, slow zoom on hover). No loud gradients and no cluttered cards.
+- Feel: calm, elegant and editorial, like a high-end leather house, poetic rather than loud. Not flashy, not a generic template. Lots of whitespace, large product images, and only subtle motion (fades, slow zoom on hover). No loud gradients and no cluttered cards.
 - Product photography uses a consistent 4:5 ratio on a warm ivory background.
 
 ## Evidence on Hand

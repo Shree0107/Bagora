@@ -131,7 +131,7 @@ export function ProductView({
               />
             </div>
           )}
-          {whatsapp && <WhatsAppHint number={whatsapp} message={`Hello VÉRANE, I have a question about ${name}${variant ? ` (${variant.colour_name})` : ""}.`} />}
+          {whatsapp && <WhatsAppHint number={whatsapp} message={`Hello YALUNE, I have a question about ${name}${variant ? ` (${variant.colour_name})` : ""}.`} />}
 
           <div className="mt-10">{children}</div>
         </div>

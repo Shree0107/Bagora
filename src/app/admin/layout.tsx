@@ -3,7 +3,7 @@ import Link from "next/link";
 import { container } from "@/components/ui/styles";
 import { requireAdmin } from "@/lib/auth";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin · VÉRANE" }, robots: { index: false } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin · YALUNE" }, robots: { index: false } };
 
 const links = [
   { href: "/admin", label: "Overview" },

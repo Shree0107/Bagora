@@ -1,6 +1,6 @@
 {
-  "title": "Choose the VÉRANE visual world",
-  "question": "Every card keeps your pinned palette (forest, champagne, ivory, espresso), Cormorant + a refined sans, the VÉRANE / PARIS wordmark and your home-page sections. They differ in the world the site is built from. Keep the roll, take the pick, take your brief straight, or re-roll.",
+  "title": "Choose the YALUNE visual world",
+  "question": "Every card keeps your pinned palette (forest, champagne, ivory, espresso), Cormorant + a refined sans, the YALUNE / PARIS wordmark and your home-page sections. They differ in the world the site is built from. Keep the roll, take the pick, take your brief straight, or re-roll.",
   "options": [
     {
       "id": "assigned",
@@ -8,10 +8,10 @@
       "label": "The Maison Swatch Book",
       "kicker": "THE ROLL",
       "lineage": "A Paris leather house's bound sample book: cut leather chips on ivory pages, each with a name and reference number.",
-      "thesis": "The whole site reads as VÉRANE's swatch book: every colour is a real leather chip you touch to see the bag in it.",
+      "thesis": "The whole site reads as YALUNE's swatch book: every colour is a real leather chip you touch to see the bag in it.",
       "palette": ["#1F3A2E", "#C9A96E", "#F5F1EB", "#3B2A20", "#ECE5DA"],
       "materials": ["forest cloth-bound cover", "ivory sample pages", "cut-leather colour chips", "champagne foil numbering"],
-      "viewport": "A full-screen photograph with 'Véritablement vôtre'. Along its foot sits a strip of leather chips (Noir, Cognac, Bordeaux, Crème) that are working colour links into the shop, next to [Discover the collection].",
+      "viewport": "A full-screen photograph with 'The quiet beauty of individuality.'. Along its foot sits a strip of leather chips (Noir, Cognac, Bordeaux, Crème) that are working colour links into the shop, next to [Discover the collection].",
       "risk": "It needs colour-variant photos to feel rich. With one colour per bag today, the chip strip is short until the photos arrive.",
       "raised": [
         { "from": "ink-pigment-printmaking-mezzotint-velvet-night", "raise": "Total material commitment: forest cloth owns whole bands (the Paris · India band and the footer), never as accent stripes." },
@@ -33,7 +33,7 @@
       "thesis": "The site is the shopfront on a Paris street. You stop at the window, read the gilt sign, and step inside.",
       "palette": ["#1F3A2E", "#C9A96E", "#F5F1EB", "#3B2A20"],
       "materials": ["forest-painted joinery", "gilt glass lettering", "warm window light", "ivory shelving"],
-      "viewport": "The hero photo sits inside a painted forest frame like a shop window. 'VÉRANE · PARIS' is gilt above it, and the tagline and [Discover the collection] are lettered on the glass.",
+      "viewport": "The hero photo sits inside a painted forest frame like a shop window. 'YALUNE · PARIS' is gilt above it, and the tagline and [Discover the collection] are lettered on the glass.",
       "risk": "The most familiar 'Parisian' idea, close to what many boutiques ship. The frame must stay architectural, not a picture of a shop.",
       "html": ".impeccable/decision/sketch-pick.html",
       "htmlFrame": "390x844"
@@ -138,7 +138,7 @@
     "thesis": "The luxury e-commerce standard, done impeccably: full-bleed hero, centred serif tagline, clean product grids.",
     "palette": ["#F5F1EB", "#1F3A2E", "#C9A96E", "#3B2A20"],
     "materials": ["full-bleed photography", "ivory ground", "hairline rules"],
-    "viewport": "A full-screen photo with a centred 'Véritablement vôtre' and [Discover the collection], with the sections below exactly as listed in your brief.",
+    "viewport": "A full-screen photo with a centred 'The quiet beauty of individuality.' and [Discover the collection], with the sections below exactly as listed in your brief.",
     "risk": "Close to many premium Shopify themes by design; it relies entirely on photography quality, which is the weakest asset today.",
     "html": ".impeccable/decision/sketch-canon.html",
     "htmlFrame": "390x844"

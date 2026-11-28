@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 07_verane.sql
+-- YALUNE — 07_catalogue_variants_cod.sql
 -- India-only relaunch: colour variants, product details, Cash on Delivery,
 -- prepaid discount, reviews, newsletter, contact messages, Work Bags category,
 -- new sample prices and WebP images.
@@ -17,7 +17,7 @@ alter type public.order_status add value if not exists 'confirmed' after 'pendin
 -- 2. Products: INR is the only price; product details for the product page
 -- ---------------------------------------------------------------------------
 alter table public.products alter column price_cents drop not null;
-comment on column public.products.price_cents     is 'Unused since 07_verane.sql (EUR market removed).';
+comment on column public.products.price_cents     is 'Unused since 07_catalogue_variants_cod.sql (EUR market removed).';
 comment on column public.products.price_inr_paise is 'Price in INR paise, GST included (459000 = ₹4,590). NULL = not for sale.';
 
 alter table public.products
@@ -488,7 +488,7 @@ create policy "contact_admin_delete" on public.contact_messages
   for delete to authenticated using ((select public.is_admin()));
 
 -- ---------------------------------------------------------------------------
--- 7. Categories: VÉRANE names, Work Bags replaces Backpacks
+-- 7. Categories: YALUNE names, Work Bags replaces Backpacks
 -- ---------------------------------------------------------------------------
 update public.categories set slug = 'work-bags' where slug = 'backpacks'
   and not exists (select 1 from public.categories where slug = 'work-bags');
@@ -505,7 +505,7 @@ set name        = excluded.name,
     sort_order  = excluded.sort_order;
 
 -- ---------------------------------------------------------------------------
--- 8. Sample products: VÉRANE copy, placeholder INR prices, details, WebP images
+-- 8. Sample products: YALUNE copy, placeholder INR prices, details, WebP images
 --    ⚠️ Prices, dimensions and materials below are SAMPLE DATA. Replace them in
 --    Admin → Products with your real values before launch.
 -- ---------------------------------------------------------------------------

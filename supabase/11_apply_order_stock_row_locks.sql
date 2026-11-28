@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 11_apply_order_stock_row_locks.sql  (applied to Bagora 2026-11-27, migration 20261127204509)
+-- YALUNE — 11_apply_order_stock_row_locks.sql  (applied to Bagora 2026-11-27, migration 20261127204509)
 -- Locks colour rows before checking/decrementing stock so two orders can't both take the last piece.
 -- Safe to re-run.
 -- =============================================================================

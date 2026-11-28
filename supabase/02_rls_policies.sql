@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 02_rls_policies.sql
+-- YALUNE — 02_rls_policies.sql
 -- Row Level Security on EVERY table. Run AFTER 01_schema.sql.
 -- Safe to re-run (policies are dropped and re-created).
 --

@@ -1,6 +1,6 @@
-# VÉRANE — Setup & launch guide
+# YALUNE — Setup & launch guide
 
-Everything you need to run the VÉRANE store locally, put it online, and start taking real orders in India.
+Everything you need to run the YALUNE store locally, put it online, and start taking real orders in India.
 Follow the steps in order the first time. Each step says how to check it worked.
 
 **Stack:** Next.js 16 (App Router) · Supabase (database, login, image storage) · Razorpay (UPI, cards, netbanking, wallets) + Cash on Delivery · Vercel (hosting) · Sentry (optional error monitoring).
@@ -48,7 +48,7 @@ cp .env.example .env.local      # then fill it in (section 3)
 npm run dev
 ```
 
-Open <http://localhost:3000>. Until the Supabase keys are filled in you'll see a **"VÉRANE is almost ready"** page. That's expected.
+Open <http://localhost:3000>. Until the Supabase keys are filled in you'll see a **"YALUNE is almost ready"** page. That's expected.
 
 Useful commands:
 
@@ -107,7 +107,7 @@ In **SQL Editor → New query**, paste each file's **entire** contents and click
 | 4 | `supabase/04_seed.sql` | Sample categories and products |
 | 5 | `supabase/05_markets.sql` | Payment fields, order locks, rate limiting |
 | 6 | `supabase/06_backpacks.sql` | Sample backpack |
-| 7 | `supabase/07_verane.sql` | VÉRANE: colour variants, product details, COD, prepaid discount, reviews, newsletter, contact, Work Bags, sample prices |
+| 7 | `supabase/07_catalogue_variants_cod.sql` | YALUNE: colour variants, product details, COD, prepaid discount, reviews, newsletter, contact, Work Bags, sample prices |
 | 8 | `supabase/08_remove_france.sql` | India-only: removes the old France/EUR/Stripe data and columns |
 | 9 | `supabase/09_restock_on_cancel.sql` | Puts stock back when an order is cancelled |
 | 10 | `supabase/10_products_price_check.sql` | Prices can never be negative |
@@ -130,14 +130,14 @@ All files are safe to run again. ⚠️ Always run them **in order**: on a new p
 **Authentication → Emails → Templates:**
 - **Confirm signup:**
   ```html
-  <h2>Welcome to VÉRANE</h2>
+  <h2>Welcome to YALUNE</h2>
   <p>Please confirm your email to finish creating your account.</p>
   <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">Confirm my email</a></p>
-  <p>Véritablement vôtre,<br>VÉRANE</p>
+  <p>The quiet beauty of individuality.<br>YALUNE</p>
   ```
 - **Reset password:**
   ```html
-  <h2>Reset your VÉRANE password</h2>
+  <h2>Reset your YALUNE password</h2>
   <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/reset-password">Choose a new password</a></p>
   <p>If you didn't ask for this, you can ignore this email.</p>
   ```
@@ -146,7 +146,7 @@ All files are safe to run again. ⚠️ Always run them **in order**: on a new p
 Supabase's built-in sender only sends a few emails per hour, so sign-ups **will fail** with real customers.
 1. Create an account with Resend, Brevo or Postmark, and verify your domain there.
 2. In Supabase, open **Authentication → Emails → SMTP Settings**, enable **Custom SMTP**, and enter the host, port, user and password.
-3. Set **Sender name** to `VÉRANE` and **Sender email** to something like `hello@your-domain.in`.
+3. Set **Sender name** to `YALUNE` and **Sender email** to something like `hello@your-domain.in`.
 
 > The store itself does not send order emails yet. Razorpay emails a payment receipt. Order confirmation and shipping emails are on the go-live list (section 12).
 
@@ -242,7 +242,7 @@ Online orders follow the same steps after **Paid**. Cancelling a paid order also
 
 **Sample photos in the repo:** put source files in `images/<folder>/`, list them in `scripts/images.config.json`, and run `npm run images`. That writes optimised WebP files to `public/products/`.
 
-⚠️ **The sample catalogue is placeholder data.** Prices, dimensions, materials and descriptions from `07_verane.sql` must be replaced with your real products, or the sample products deleted, before launch.
+⚠️ **The sample catalogue is placeholder data.** Prices, dimensions, materials and descriptions from `07_catalogue_variants_cod.sql` must be replaced with your real products, or the sample products deleted, before launch.
 
 ---
 
@@ -325,7 +325,7 @@ No customer data is sent: cookies, headers, user info and request bodies are all
 
 | Problem | Fix |
 |---|---|
-| "VÉRANE is almost ready" page | Supabase variables are missing in `.env.local` / Vercel. Restart or redeploy after adding them. |
+| "YALUNE is almost ready" page | Supabase variables are missing in `.env.local` / Vercel. Restart or redeploy after adding them. |
 | Shop is empty | The SQL files weren't run (section 4b), products are hidden (*Visible in shop* off), or they have no price. |
 | `column … does not exist` / `relation "product_variants" does not exist` | A migration is missing. Run the next SQL file in order (07 → 11). |
 | "Pay online" is greyed out | Razorpay variables are missing. COD still works. |

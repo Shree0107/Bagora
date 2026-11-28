@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * VÉRANE design tokens.
+ * YALUNE design tokens.
  * Change a value here and every utility that uses it updates site-wide
  * (bg-forest, text-espresso, border-gilt, font-display, …). See SETUP.md →
  * "Changing colours and fonts".
@@ -32,7 +32,7 @@
   --color-success: #4f6b3a;
   --color-danger: #a3402b;
 
-  /* Legacy names (admin/auth screens): mapped onto the VÉRANE palette */
+  /* Legacy names (admin/auth screens): mapped onto the YALUNE palette */
   --color-cream: var(--color-ivory);
   --color-sand: var(--color-line);
   --color-tan: var(--color-gilt);
@@ -133,46 +133,46 @@
   }
 
   /* Reading column for help & legal pages */
-  .prose-verane {
+  .prose-yalune {
     max-width: 68ch;
     font-size: 16.5px;
     line-height: 1.75;
     color: var(--color-espresso);
   }
-  .prose-verane h2 {
+  .prose-yalune h2 {
     margin-top: 3rem;
     font-size: clamp(1.75rem, 3vw, 2.25rem);
     color: var(--color-espresso);
   }
-  .prose-verane h2:first-child {
+  .prose-yalune h2:first-child {
     margin-top: 0;
   }
-  .prose-verane h3 {
+  .prose-yalune h3 {
     margin-top: 2rem;
     font-size: 1.35rem;
   }
-  .prose-verane p,
-  .prose-verane ul,
-  .prose-verane ol {
+  .prose-yalune p,
+  .prose-yalune ul,
+  .prose-yalune ol {
     margin-top: 1rem;
   }
-  .prose-verane ul {
+  .prose-yalune ul {
     list-style: disc;
     padding-left: 1.25rem;
   }
-  .prose-verane ol {
+  .prose-yalune ol {
     list-style: decimal;
     padding-left: 1.25rem;
   }
-  .prose-verane li::marker {
+  .prose-yalune li::marker {
     color: var(--color-gilt-ink);
   }
-  .prose-verane a {
+  .prose-yalune a {
     color: var(--color-forest);
     text-decoration: underline;
     text-decoration-color: var(--color-gilt);
   }
-  .prose-verane .note {
+  .prose-yalune .note {
     margin-top: 2rem;
     border: 1px dashed var(--color-gilt);
     padding: 1rem 1.25rem;
@@ -218,7 +218,28 @@
   }
 }
 
+/* Our Story: the moon rises slowly and its line draws itself, once. */
+@keyframes moon-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes moon-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .moon-rise {
+    animation: moon-rise 2600ms var(--ease-out-quint) 200ms both;
+  }
+  .moon-draw {
+    stroke-dasharray: 1;
+    animation: moon-draw 3200ms var(--ease-out-quint) 300ms both;
+  }
   .letter-in {
     animation: letter-in 1100ms var(--ease-out-quint) both;
     animation-delay: calc(var(--i, 0) * 110ms + 150ms);

@@ -3,7 +3,7 @@ import Image from "next/image";
 /**
  * A bag on its ivory plinth, in a fixed 4:5 frame. Works for local images
  * ("/products/x.webp") and Supabase Storage URLs. With no photo yet it shows a
- * quiet placeholder (the VÉRANE V) instead of a broken frame.
+ * quiet placeholder (the YALUNE Y) instead of a broken frame.
  */
 export function ProductImage({
   src,
@@ -47,8 +47,8 @@ export function Placeholder({ label, className = "" }: Readonly<{ label: string;
       aria-label={`${label} (photo coming soon)`}
       className={`flex h-full w-full flex-col items-center justify-center gap-3 bg-ivory-deep ${className}`}
     >
-      <span aria-hidden className="font-display text-5xl text-gilt">
-        V
+      <span aria-hidden className="font-display text-5xl text-gilt-ink">
+        Y
       </span>
       <span aria-hidden className="plate-label text-gilt-ink">
         Photo coming soon

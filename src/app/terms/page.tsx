@@ -5,7 +5,7 @@ import { PREPAID_DISCOUNT_RATE, RETURN_DAYS } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Terms of sale",
-  description: "The terms that apply when you shop at VÉRANE.",
+  description: "The terms that apply when you shop at YALUNE.",
   alternates: { canonical: "/terms" },
 };
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   const pct = Math.round(PREPAID_DISCOUNT_RATE * 100);
   return (
-    <InfoPage title="Terms of sale" intro="Plain terms for buying from VÉRANE. If anything is unclear, ask us.">
+    <InfoPage title="Terms of sale" intro="Plain terms for buying from YALUNE. If anything is unclear, ask us.">
       <h2>Prices</h2>
       <p>All prices are in Indian rupees (₹) and include GST. Delivery within India is free.</p>
       <p>

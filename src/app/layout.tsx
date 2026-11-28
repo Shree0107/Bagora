@@ -23,7 +23,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const description =
-  "VÉRANE: genuine leather handbags crafted in India. Totes, crossbody, shoulder and work bags from ₹3,490, GST included. Pay online or cash on delivery.";
+  "YALUNE: genuine leather handbags imagined in Paris and crafted in India. The quiet beauty of individuality. Totes, crossbody, shoulder and work bags, GST included. Pay online or cash on delivery.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

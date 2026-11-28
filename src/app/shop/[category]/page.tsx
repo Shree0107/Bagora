@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/shop/[category]">
   if (!category) return { title: "Not found" };
   return {
     title: `${category.name} · Genuine leather`,
-    description: `${category.description} VÉRANE, prices in ₹ incl. GST.`,
+    description: `${category.description} YALUNE, prices in ₹ incl. GST.`,
     alternates: { canonical: `/shop/${category.slug}` },
   };
 }

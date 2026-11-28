@@ -8,7 +8,7 @@ import { publicSettings } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Contact & FAQ",
-  description: "Questions about a VÉRANE bag, delivery, payment or returns? Find answers here or write to us.",
+  description: "Questions about a YALUNE bag, delivery, payment or returns? Find answers here or write to us.",
   alternates: { canonical: "/contact" },
 };
 

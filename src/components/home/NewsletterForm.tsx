@@ -21,7 +21,7 @@ export function NewsletterForm({ tone, source }: Readonly<{ tone: "dark" | "ligh
   return (
     <form action={action} noValidate>
       <label htmlFor={id} className={`plate-label block ${dark ? "text-gilt" : "text-espresso"}`}>
-        Letters from VÉRANE
+        Letters from YALUNE
       </label>
       <div
         className={`mt-3 flex border-b ${dark ? "border-gilt/60 focus-within:border-gilt-pale" : "border-espresso/40 focus-within:border-forest"}`}

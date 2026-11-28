@@ -49,13 +49,12 @@ export default async function HomePage() {
               <div className="relative z-10 order-2 flex flex-col justify-end px-6 pt-0 pb-8 max-lg:-mt-[46%] sm:px-10 lg:order-1 lg:min-h-[min(78svh,760px)] lg:justify-center lg:border-r-[10px] lg:border-forest-deep lg:px-16 lg:py-20 lg:[background:radial-gradient(120%_80%_at_85%_40%,#2b4a3c_0%,#16291f_70%)]">
                 <h1
                   id="window-title"
-                  className="letter-in font-display text-[clamp(3rem,13vw,6rem)] leading-[0.95] text-ivory italic [--i:0]"
+                  className="letter-in font-display text-[clamp(2.6rem,11vw,5.25rem)] leading-[0.98] text-ivory italic [--i:0]"
                 >
                   {STORE_TAGLINE}
                 </h1>
                 <p className="letter-in mt-4 max-w-sm text-[15px] leading-relaxed text-gilt-pale [--i:1] sm:text-base">
-                  Genuine leather handbags, crafted in India.
-                  <span className="text-sage"> Truly yours.</span>
+                  Genuine leather handbags, imagined in Paris and crafted in India.
                 </p>
                 <div className="letter-in mt-8 [--i:2]">
                   <Link href="/shop" className={`${button.gilt} w-full sm:w-auto`}>
@@ -107,15 +106,23 @@ export default async function HomePage() {
           <div className="grid gap-10 lg:grid-cols-12">
             <h2
               id="name-title"
-              className="font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.02] text-espresso lg:col-span-7"
+              className="font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.02] text-espresso lg:col-span-6"
             >
-              Vérane comes from <em className="text-forest">véritable</em>. It means genuine.
+              YALUNE is born from two words, and <em className="text-forest">two worlds.</em>
             </h2>
-            <div className="max-w-md self-end text-[17px] leading-relaxed text-muted lg:col-span-4 lg:col-start-9">
+            <div className="max-w-md space-y-4 self-end text-[17px] leading-relaxed text-muted lg:col-span-5 lg:col-start-8">
               <p>
-                Real leather, honest construction, and a price that respects you. Every VÉRANE bag is made in India
-                from genuine leather, to be carried every day and kept for years.
+                <span className="font-display text-[22px] text-espresso italic">&ldquo;Yaazh&rdquo;</span> — the ancient Tamil harp,
+                whose music has carried the art and soul of Tamil craft for more than two thousand years.
               </p>
+              <p>
+                <span className="font-display text-[22px] text-espresso italic">&ldquo;Lune&rdquo;</span> — the moon in French, quiet,
+                graceful and timeless above the rooftops of Paris.
+              </p>
+              <p className="text-espresso">
+                Together, they become Yalune: the harmony of Tamil craftsmanship and Parisian elegance.
+              </p>
+              <p>Like music, it is felt more than seen. Like the moon, it stays beautiful beyond seasons and trends.</p>
               <Link href="/our-story" className={`${textLink} mt-6 inline-block text-[15px]`}>
                 Read our story
               </Link>
@@ -223,7 +230,7 @@ export default async function HomePage() {
                   Crafted in India, <em className="text-gilt">in four quiet steps</em>
                 </h2>
                 <p className="mt-6 max-w-md text-[17px] leading-relaxed text-sage">
-                  Genuine leather asks for patience. These are the steps every VÉRANE bag passes through before it reaches you.
+                  Genuine leather asks for patience. These are the steps every YALUNE bag passes through before it reaches you.
                 </p>
               </div>
               <ol className="grid gap-px border border-gilt/30 bg-gilt/30 sm:grid-cols-2 lg:col-span-7">
@@ -243,7 +250,7 @@ export default async function HomePage() {
         <section aria-labelledby="gram-title" className={`${container} py-20 sm:py-28`}>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="gram-title" className="font-display text-[clamp(2.2rem,4.5vw,3.5rem)] text-espresso">
-              VÉRANE, carried
+              YALUNE, carried
             </h2>
             <a
               href={`https://instagram.com/${INSTAGRAM_HANDLE}`}

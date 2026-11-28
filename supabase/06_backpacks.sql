@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 06_backpacks.sql
+-- YALUNE — 06_backpacks.sql
 -- Adds the "Backpacks" category and the City Leather Backpack (3 photos).
 -- Run AFTER 01–05. Safe to re-run (rows with the same slug/url are updated
 -- or skipped).

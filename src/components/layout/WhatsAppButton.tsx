@@ -5,7 +5,7 @@ import { publicSettings } from "@/lib/env";
 export function WhatsAppButton() {
   const number = publicSettings.whatsappNumber();
   if (!number) return null;
-  const text = encodeURIComponent("Hello VÉRANE, I have a question about a bag.");
+  const text = encodeURIComponent("Hello YALUNE, I have a question about a bag.");
   return (
     <a
       href={`https://wa.me/${number}?text=${text}`}

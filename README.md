@@ -1,6 +1,6 @@
-# VÉRANE
+# YALUNE
 
-**Véritablement vôtre.** An online store for genuine leather handbags crafted in India: totes, crossbody, shoulder and work bags, priced in ₹ with GST included.
+**The quiet beauty of individuality.** An online store for genuine leather handbags imagined in Paris and crafted in India: totes, crossbody, shoulder and work bags, priced in ₹ with GST included.
 
 Built with **Next.js 16** (App Router) · **Supabase** (Postgres, Auth, Storage, Row Level Security) · **Razorpay** + **Cash on Delivery** · **Tailwind CSS v4** · **GSAP** · **Sentry**.
 

@@ -52,7 +52,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
       name: product.name,
       description: product.description,
       sku: product.style_ref ? `VR-${product.style_ref}` : product.id,
-      brand: { "@type": "Brand", name: "VÉRANE" },
+      brand: { "@type": "Brand", name: "YALUNE" },
       category: product.categories?.name,
       material: product.leather ?? undefined,
       image: product.product_images.map((i) => abs(i.url)),

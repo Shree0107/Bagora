@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 09_restock_on_cancel.sql
+-- YALUNE — 09_restock_on_cancel.sql
 -- Returns stock to each colour when an order that already took stock is
 -- cancelled (a confirmed COD order, or a paid / shipped order).
 -- Run AFTER 01–08, in the Supabase SQL Editor. Safe to re-run.

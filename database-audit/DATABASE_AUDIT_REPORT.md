@@ -1,4 +1,4 @@
-# Database audit report: Bagora (VÉRANE)
+# Database audit report: Bagora (YALUNE)
 
 - **Scope:** Supabase project `xipaxswvcfdyrmguwqtw` (Postgres 17.11) compared against the repo's `supabase/01…09_*.sql`.
 - **Method:** read-only catalog queries, Supabase security and performance advisors, and integrity counts. No data or schema was changed.

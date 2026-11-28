@@ -4,7 +4,7 @@ import { parseFilters } from "@/lib/data/catalog";
 
 export const metadata: Metadata = {
   title: "All bags",
-  description: "Genuine leather totes, crossbody, shoulder and work bags from VÉRANE. Prices in ₹, GST included.",
+  description: "Genuine leather totes, crossbody, shoulder and work bags from YALUNE. Prices in ₹, GST included.",
   alternates: { canonical: "/shop" },
 };
 

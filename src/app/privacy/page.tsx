@@ -4,7 +4,7 @@ import { InfoPage } from "@/components/content/InfoPage";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How VÉRANE collects, uses and protects your personal data.",
+  description: "How YALUNE collects, uses and protects your personal data.",
   alternates: { canonical: "/privacy" },
 };
 

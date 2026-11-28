@@ -10,7 +10,7 @@ const navLink =
   "plate-label text-sage transition-colors duration-300 hover:text-gilt-pale focus-visible:text-gilt-pale";
 
 /**
- * The shop sign: a forest-painted fascia with VÉRANE in gilt signage capitals
+ * The shop sign: a forest-painted fascia with YALUNE in gilt signage capitals
  * between two gilt mouldings. Navigation is set into the fascia corners.
  * At rest the sign is at full scale; after scrolling it compresses (HeaderShell).
  */
@@ -50,7 +50,7 @@ export async function Header({ isLoggedIn, isAdmin }: Readonly<{ isLoggedIn: boo
           </nav>
         </div>
 
-        <Link href="/" aria-label="VÉRANE, home" className="px-2 text-gilt">
+        <Link href="/" aria-label="YALUNE, home" className="px-2 text-gilt">
           <Logo className="origin-center text-[34px] transition-transform duration-500 motion-reduce:transition-none ease-[var(--ease-out-quint)] group-data-[compact]/sign:scale-[0.68] sm:text-[40px] lg:text-[48px] lg:group-data-[compact]/sign:scale-[0.62]" />
         </Link>
 

@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 08_remove_france.sql
+-- YALUNE — 08_remove_france.sql
 -- India only: removes everything left from the France market (EUR orders,
 -- EUR prices, French texts, Stripe columns, the 'fr' market value).
 -- Run AFTER 01–07, in the Supabase SQL Editor. Safe to re-run.

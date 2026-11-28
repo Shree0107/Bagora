@@ -125,7 +125,7 @@ export function ProductDetails({ product }: Readonly<{ product: Product }>) {
       )}
 
       <Section title="Care guide">
-        <ul className="list-disc space-y-1.5 pl-5 marker:text-gilt">
+        <ul className="list-disc space-y-1.5 pl-5 marker:text-gilt-ink">
           <li>Wipe with a soft, dry cloth. Avoid water, alcohol and household cleaners.</li>
           <li>Condition the leather with a neutral leather balm every few months.</li>
           <li>Keep it away from direct sunlight and heat, which can fade and dry leather.</li>

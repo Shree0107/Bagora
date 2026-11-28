@@ -75,7 +75,7 @@ export function MobileMenu({ shelves, links }: Readonly<{ shelves: L[]; links: L
           className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-forest px-6 pt-4 pb-10 text-ivory motion-safe:animate-[menu-in_400ms_var(--ease-out-quint)]"
         >
           <div className="flex h-12 items-center justify-between">
-            <span className="sign text-[22px] text-gilt">Vérane</span>
+            <span className="sign text-[22px] text-gilt">Yalune</span>
             <button
               type="button"
               onClick={() => {

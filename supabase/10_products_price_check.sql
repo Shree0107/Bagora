@@ -1,5 +1,5 @@
 -- =============================================================================
--- VÉRANE — 10_products_price_check.sql  (applied to Bagora 2026-11-27, migration 20261127204456)
+-- YALUNE — 10_products_price_check.sql  (applied to Bagora 2026-11-27, migration 20261127204456)
 -- Price can never be negative. Safe to re-run.
 -- =============================================================================
 do $$ begin

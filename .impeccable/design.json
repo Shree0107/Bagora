@@ -1,144 +1,162 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-24T00:00:00Z",
-  "title": "Design System: House of SV",
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: YALUNE",
   "extensions": {
     "colorMeta": {
-      "cognac": { "role": "primary", "displayName": "Cognac Hide", "canonical": "oklch(50.9% 0.118 49.9)", "tonalRamp": ["#1d0200", "#401500", "#672c00", "#904611", "#b8693a", "#d7926b", "#f5bc9d", "#ffe4cc"] },
-      "cognac-dark": { "role": "primary", "displayName": "Burnished Cognac", "canonical": "oklch(43.1% 0.099 50.0)", "tonalRamp": ["#1a0400", "#3c1802", "#613112", "#894b25", "#af6e48", "#d09575", "#efbfa5", "#ffe6d2"] },
-      "saddle": { "role": "secondary", "displayName": "Saddle Brown", "canonical": "oklch(45.4% 0.057 55.6)", "tonalRamp": ["#140802", "#321f11", "#533927", "#77553e", "#9b7860", "#bd9d88", "#dfc5b4", "#feeadd"] },
-      "tan": { "role": "secondary", "displayName": "Raw Tan", "canonical": "oklch(73.9% 0.067 64.2)", "tonalRamp": ["#150800", "#331f0a", "#54391e", "#785534", "#9d7855", "#be9e80", "#e0c5ad", "#ffead8"] },
-      "cream": { "role": "neutral", "displayName": "Atelier Cream", "canonical": "oklch(97.5% 0.009 78.3)", "tonalRamp": ["#0c0b09", "#262421", "#423f3b", "#605d58", "#83807a", "#a7a49f", "#cdcac6", "#f0eeeb"] },
-      "ivory": { "role": "neutral", "displayName": "Vellum Ivory", "canonical": "oklch(94.6% 0.015 77.1)", "tonalRamp": ["#0d0b08", "#27231f", "#443f38", "#635d54", "#857f76", "#a9a49c", "#cecac3", "#f1eee9"] },
-      "sand": { "role": "neutral", "displayName": "Sanded Linen", "canonical": "oklch(89.9% 0.024 75.8)", "tonalRamp": ["#0e0b06", "#28231c", "#463e34", "#655c4f", "#897f71", "#aca397", "#d1c9c0", "#f3eee6"] },
-      "espresso": { "role": "neutral", "displayName": "Espresso Ink", "canonical": "oklch(26.1% 0.024 49.6)", "tonalRamp": ["#0f0a07", "#2b221d", "#493d37", "#695a52", "#8d7c74", "#b0a19a", "#d4c8c2", "#f6ece8"] },
-      "muted": { "role": "neutral", "displayName": "Worn Suede", "canonical": "oklch(54.1% 0.031 59.9)", "tonalRamp": ["#100a05", "#2c221a", "#4a3d32", "#6b5a4c", "#8f7c6e", "#b2a194", "#d5c8bd", "#f7ece4"] },
-      "success": { "role": "status", "displayName": "Olive Leaf", "canonical": "oklch(49.3% 0.080 132.9)", "tonalRamp": ["#050e00", "#19290c", "#324721", "#4c6737", "#6d8b58", "#94ae82", "#bdd3af", "#e4f5d9"] },
-      "danger": { "role": "status", "displayName": "Oxblood Seal", "canonical": "oklch(49.5% 0.140 31.7)", "tonalRamp": ["#210000", "#470902", "#712013", "#9d3726", "#c65b48", "#e58775", "#ffb4a5", "#ffded2"] }
+      "forest": { "role": "primary", "displayName": "Façade Forest", "canonical": "#1f3a2e", "tonalRamp": ["#0c1712", "#13241c", "#1f3a2e", "#2e5242", "#456b59", "#668a78", "#94b0a2", "#d3e0d9"] },
+      "forest-deep": { "role": "primary", "displayName": "Joinery Forest", "canonical": "#16291f", "tonalRamp": ["#09120d", "#101e17", "#16291f", "#22392d", "#365143", "#557060", "#87a091", "#cddad2"] },
+      "forest-soft": { "role": "primary", "displayName": "Lit Forest", "canonical": "#2b4a3c", "tonalRamp": ["#13231b", "#1f3a2e", "#2b4a3c", "#3d5e4f", "#557766", "#779683", "#a6bcae", "#dce6df"] },
+      "gilt": { "role": "secondary", "displayName": "Champagne Gilt", "canonical": "#c9a96e", "tonalRamp": ["#3a2d16", "#5a4625", "#7d6234", "#a2844f", "#c9a96e", "#d9c08f", "#e6d6b4", "#f5eedf"] },
+      "gilt-ink": { "role": "secondary", "displayName": "Gilt Ink", "canonical": "#7d6234", "tonalRamp": ["#2c2212", "#47381e", "#634d28", "#7d6234", "#9a7e4b", "#b89d6a", "#d6c29b", "#efe6d2"] },
+      "gilt-pale": { "role": "secondary", "displayName": "Pale Gilt", "canonical": "#e6d6b4", "tonalRamp": ["#4a3c22", "#6e5933", "#957b4c", "#b99f70", "#d4bf95", "#e6d6b4", "#f0e6d1", "#f9f5ec"] },
+      "ivory": { "role": "neutral", "displayName": "Interior Ivory", "canonical": "#f5f1eb", "tonalRamp": ["#3a342c", "#5c554b", "#82796d", "#a8a093", "#cbc4b8", "#e5dfd5", "#f5f1eb", "#fbf9f6"] },
+      "ivory-deep": { "role": "neutral", "displayName": "Plinth Ivory", "canonical": "#ece5da", "tonalRamp": ["#37312a", "#585046", "#7d7467", "#a3998a", "#c7bdae", "#ece5da", "#f3eee6", "#faf7f3"] },
+      "plinth": { "role": "neutral", "displayName": "Plinth Stone", "canonical": "#e4dbcd", "tonalRamp": ["#352e26", "#554b40", "#796e60", "#9e9282", "#c2b6a5", "#e4dbcd", "#eee8de", "#f8f5f0"] },
+      "line": { "role": "neutral", "displayName": "Shelf Line", "canonical": "#ddd3c4", "tonalRamp": ["#342e27", "#544c42", "#786e62", "#9d9385", "#c0b6a7", "#ddd3c4", "#ebe4d9", "#f7f3ee"] },
+      "espresso": { "role": "neutral", "displayName": "Espresso", "canonical": "#3b2a20", "tonalRamp": ["#1c130e", "#2b1e17", "#3b2a20", "#55402f", "#735c4a", "#957f6d", "#bcab9c", "#e6ddd5"] },
+      "muted": { "role": "neutral", "displayName": "Muted Umber", "canonical": "#6e5f54", "tonalRamp": ["#2a221d", "#3f342d", "#574940", "#6e5f54", "#8a7b70", "#a99c92", "#cbc1b9", "#ebe5e0"] },
+      "sage": { "role": "neutral", "displayName": "Sage", "canonical": "#b9c4bc", "tonalRamp": ["#2a332d", "#424e46", "#5d6b62", "#7a887f", "#97a49b", "#b9c4bc", "#d4dcd6", "#eef2ef"] },
+      "success": { "role": "neutral", "displayName": "Olive Success", "canonical": "#4f6b3a", "tonalRamp": ["#1d2915", "#2f4122", "#3f572e", "#4f6b3a", "#688653", "#88a374", "#b3c7a5", "#e0eadb"] },
+      "danger": { "role": "neutral", "displayName": "Brick Danger", "canonical": "#a3402b", "tonalRamp": ["#3a150e", "#5a2117", "#7d2e20", "#a3402b", "#bf5f4a", "#d48a79", "#e6b6ab", "#f6e3df"] }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "One hero headline per page; optional italic cognac second line." },
-      "headline": { "displayName": "Headline", "purpose": "Section titles under a cognac eyebrow." },
-      "title": { "displayName": "Title", "purpose": "Product names on cards and category names on tiles." },
-      "body": { "displayName": "Body", "purpose": "Descriptions and intro copy." },
-      "body-small": { "displayName": "Body Small", "purpose": "UI copy, chips, inputs, prices." },
-      "label": { "displayName": "Label", "purpose": "Buttons and navigation, uppercase." },
-      "eyebrow": { "displayName": "Eyebrow", "purpose": "Cognac uppercase line introducing a section." }
+      "display": { "displayName": "Display", "purpose": "The italic brand line lettered on the shop window; the Our Story hero wordmark in signage capitals." },
+      "headline": { "displayName": "Headline", "purpose": "Every section heading, standing alone with no label above it." },
+      "title": { "displayName": "Title", "purpose": "Product and category names; mobile menu shelves at 40px." },
+      "sign": { "displayName": "Sign", "purpose": "Wide-tracked Cormorant capitals for the wordmark and short names lettered on forest." },
+      "body": { "displayName": "Body", "purpose": "Jost shop-assistant voice for descriptions and service copy; reading columns cap at 68ch." },
+      "label": { "displayName": "Label", "purpose": "11px tracked capitals for plaques, navigation, filter legends and badges." }
     },
     "shadows": [
-      { "name": "popover-whisper", "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)", "purpose": "Only on floating overlays: mobile menu drop-down, market switcher." },
-      { "name": "tile-scrim", "value": "linear-gradient(to top, rgb(46 33 26 / 0.6), rgb(46 33 26 / 0) 50%, transparent)", "purpose": "Keeps cream text legible on category image tiles." }
+      { "name": "floating-chat", "value": "0 8px 24px -8px rgb(22 41 31 / 0.55)", "purpose": "The fixed WhatsApp button only." },
+      { "name": "moulding", "value": "border-block: 1px solid #c9a96e; box-shadow: inset 0 3px 0 -2px color-mix(in oklab, #c9a96e 45%, transparent), inset 0 -3px 0 -2px color-mix(in oklab, #c9a96e 45%, transparent)", "purpose": "Drawn gilt moulding (not elevation) bounding the fascia and every forest band." },
+      { "name": "window-bead", "value": "border: 10px solid #16291f; inner: 1px solid #c9a96e, inset 0 0 0 3px rgb(22 41 31 / 0.55), inset 0 0 0 4px color-mix(in oklab, #c9a96e 40%, transparent)", "purpose": "Shop-window joinery with its gilt bead around hero imagery." }
     ],
     "motion": [
-      { "name": "ease-reveal", "value": "power3.out (≈ cubic-bezier(0.215, 0.61, 0.355, 1))", "purpose": "GSAP entrance and scroll reveals." },
-      { "name": "reveal-duration", "value": "0.8s–1.2s, stagger 0.08–0.1s", "purpose": "Hero entrance and grid reveals; skipped under prefers-reduced-motion." },
-      { "name": "tile-zoom", "value": "transform scale(1.03) over 700ms", "purpose": "Hover feedback on category image tiles." },
-      { "name": "color-transition", "value": "transition-colors 150ms", "purpose": "Buttons, links, chips." }
+      { "name": "ease-out-quint", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default easing for reveals, the header compression, image zoom and overlays." },
+      { "name": "letter-in", "value": "1100ms ease-out-quint, stagger 110ms + 150ms; from opacity 0, translateY(14px)", "purpose": "Window lettering settling on load (CSS only)." },
+      { "name": "stepping-inside", "value": "GSAP scrub 0.6: window scale 1.035, opacity 0.72; interior from y 56px", "purpose": "Home's single scroll-driven moment." },
+      { "name": "story-fade", "value": "GSAP 1.2s power3.out from autoAlpha 0, y 36px, once at top 88%", "purpose": "Our Story blocks rising into place." },
+      { "name": "moon-rise", "value": "2600ms ease-out-quint 200ms delay; from opacity 0, translateY(28px)", "purpose": "Our Story hero crescent rising once." },
+      { "name": "moon-draw", "value": "3200ms ease-out-quint 300ms delay; stroke-dashoffset 1 to 0", "purpose": "The crescent line drawing itself once." },
+      { "name": "frame-zoom", "value": "scale 1.04 over 1200ms ease-out-quint", "purpose": "Product and Instagram frames on hover (motion-safe only)." },
+      { "name": "menu-in", "value": "400ms ease-out-quint; from opacity 0, translateY(-8px)", "purpose": "Mobile menu and filter sheet entry." },
+      { "name": "plaque-transition", "value": "background-color, color, border-color 300ms ease-out", "purpose": "Button state changes." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: all reveals, scrubs and zooms disabled; content visible at rest", "purpose": "Accessibility invariant." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
       { "name": "lg", "value": "1024px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary Plaque",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main call to action: add to bag, checkout, shop the collection.",
-      "html": "<button class=\"ds-btn ds-btn-primary\">Shop the collection</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9999px; padding: 14px 28px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; border: 1px solid transparent; cursor: pointer; transition: background-color 150ms, color 150ms, border-color 150ms; } .ds-btn:focus-visible { outline: 2px solid #9a4e1c; outline-offset: 2px; } .ds-btn-primary { background: #9a4e1c; color: #faf6f0; } .ds-btn-primary:hover { background: #7a3d15; }"
+      "description": "Filled forest glass-door plaque for the main action on ivory.",
+      "html": "<button class=\"ds-btn-primary\">View the bag</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 28px; border: 1px solid var(--color-forest, #1f3a2e); border-radius: 0; background: var(--color-forest, #1f3a2e); color: var(--color-ivory, #f5f1eb); font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; cursor: pointer; transition: background-color 300ms ease-out, color 300ms ease-out, border-color 300ms ease-out; } .ds-btn-primary:hover { background: var(--color-forest-deep, #16291f); color: var(--color-gilt-pale, #e6d6b4); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-gilt-ink, #7d6234); outline-offset: 3px; }"
     },
     {
-      "name": "Secondary Button",
+      "name": "Gilt Plaque",
+      "kind": "button",
+      "refersTo": "button-gilt",
+      "description": "Gilt-framed plaque for actions on forest grounds, such as the window call to action.",
+      "html": "<div style=\"background:#1f3a2e;padding:24px\"><button class=\"ds-btn-gilt\">Discover the collection</button></div>",
+      "css": ".ds-btn-gilt { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 28px; border: 1px solid var(--color-gilt, #c9a96e); border-radius: 0; background: transparent; color: var(--color-ivory, #f5f1eb); font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; cursor: pointer; transition: background-color 300ms ease-out, color 300ms ease-out; } .ds-btn-gilt:hover { background: var(--color-gilt, #c9a96e); color: var(--color-forest-deep, #16291f); } .ds-btn-gilt:focus-visible { outline: 2px solid var(--color-gilt-pale, #e6d6b4); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Plaque",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Quiet alternative action beside a primary.",
-      "html": "<button class=\"ds-btn-secondary\">Browse categories</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: 14px 28px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; background: transparent; color: #2e211a; border: 1px solid rgb(46 33 26 / 0.2); cursor: pointer; transition: color 150ms, border-color 150ms; } .ds-btn-secondary:hover { color: #9a4e1c; border-color: #9a4e1c; } .ds-btn-secondary:focus-visible { outline: 2px solid #9a4e1c; outline-offset: 2px; }"
+      "description": "Quiet outlined plaque for secondary actions on ivory.",
+      "html": "<button class=\"ds-btn-secondary\">Continue shopping</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 28px; border: 1px solid rgb(59 42 32 / 0.3); border-radius: 0; background: transparent; color: var(--color-espresso, #3b2a20); font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; cursor: pointer; transition: color 300ms ease-out, border-color 300ms ease-out; } .ds-btn-secondary:hover { border-color: var(--color-forest, #1f3a2e); color: var(--color-forest, #1f3a2e); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-gilt-ink, #7d6234); outline-offset: 3px; }"
     },
     {
-      "name": "Dark Button",
-      "kind": "button",
-      "refersTo": "button-dark",
-      "description": "High-contrast action on light panels.",
-      "html": "<button class=\"ds-btn-dark\">Continue</button>",
-      "css": ".ds-btn-dark { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: 14px 28px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; background: #2e211a; color: #faf6f0; border: none; cursor: pointer; transition: background-color 150ms; } .ds-btn-dark:hover { background: #6f4e37; } .ds-btn-dark:focus-visible { outline: 2px solid #9a4e1c; outline-offset: 2px; }"
-    },
-    {
-      "name": "Text Input",
+      "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Form field with spaced uppercase label.",
-      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" placeholder=\"you@example.com\"></label>",
-      "css": ".ds-label { display: block; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; color: #6f4e37; } .ds-input { display: block; width: 100%; margin-top: 6px; border-radius: 8px; border: 1px solid #e7dccd; background: rgb(255 255 255 / 0.7); padding: 12px 16px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 14px; letter-spacing: 0.01em; text-transform: none; color: #2e211a; outline: none; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: rgb(125 107 93 / 0.7); } .ds-input:focus { border-color: #9a4e1c; box-shadow: 0 0 0 1px #9a4e1c; }"
+      "description": "Square hairline field with a tracked label, used in checkout, account and newsletter forms.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-input\" placeholder=\"you@example.com\" />",
+      "css": ".ds-label { display: block; margin-bottom: 6px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-espresso, #3b2a20); } .ds-input { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid var(--color-line, #ddd3c4); border-radius: 0; background: rgb(255 255 255 / 0.6); color: var(--color-espresso, #3b2a20); font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 15px; transition: border-color 150ms, background-color 150ms; } .ds-input::placeholder { color: var(--color-muted, #6e5f54); } .ds-input:focus { outline: none; border-color: var(--color-forest, #1f3a2e); background: #fff; }"
     },
     {
-      "name": "Category Chips",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Pill tabs linking between shop categories.",
-      "html": "<nav class=\"ds-chips\"><a class=\"ds-chip ds-chip-active\" href=\"#\">All</a><a class=\"ds-chip\" href=\"#\">Totes</a><a class=\"ds-chip\" href=\"#\">Backpacks</a></nav>",
-      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { border-radius: 9999px; border: 1px solid #e7dccd; padding: 8px 16px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: #6f4e37; text-decoration: none; transition: color 150ms, border-color 150ms, background-color 150ms; } .ds-chip:hover { border-color: #9a4e1c; color: #9a4e1c; } .ds-chip:focus-visible { outline: 2px solid #9a4e1c; outline-offset: 2px; } .ds-chip-active, .ds-chip-active:hover { background: #2e211a; border-color: #2e211a; color: #faf6f0; }"
+      "name": "Shop Sign Fascia",
+      "kind": "nav",
+      "description": "Sticky forest header: gilt wordmark between two gilt mouldings, tracked sage links and a square gilt cart chip.",
+      "html": "<header class=\"ds-fascia\"><div class=\"ds-moulding\"></div><div class=\"ds-fascia-row\"><nav class=\"ds-fascia-nav\"><a href=\"#\">Shop</a><a href=\"#\">Our story</a></nav><a class=\"ds-wordmark\" href=\"#\">YALUNE</a><a class=\"ds-cart\" href=\"#\" aria-label=\"Shopping bag, 2 items\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.25\"><path d=\"M5 8h14l-1 12H6L5 8Z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/></svg><span class=\"ds-cart-count\">2</span></a></div><div class=\"ds-moulding\"></div></header>",
+      "css": ".ds-fascia { background: var(--color-forest, #1f3a2e); color: var(--color-ivory, #f5f1eb); } .ds-moulding { height: 5px; border-block: 1px solid var(--color-gilt, #c9a96e); box-shadow: inset 0 3px 0 -2px color-mix(in oklab, #c9a96e 45%, transparent), inset 0 -3px 0 -2px color-mix(in oklab, #c9a96e 45%, transparent); } .ds-fascia-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 80px; padding: 0 24px; } .ds-fascia-nav { display: flex; gap: 28px; } .ds-fascia-nav a { font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; color: var(--color-sage, #b9c4bc); text-decoration: none; transition: color 300ms; } .ds-fascia-nav a:hover, .ds-fascia-nav a:focus-visible { color: var(--color-gilt-pale, #e6d6b4); } .ds-wordmark { font-family: 'Cormorant Garamond', ui-serif, Georgia, serif; font-size: 40px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.34em; margin-right: -0.34em; color: var(--color-gilt, #c9a96e); text-decoration: none; } .ds-cart { position: relative; justify-self: end; display: flex; align-items: center; height: 44px; color: var(--color-sage, #b9c4bc); transition: color 300ms; } .ds-cart:hover { color: var(--color-gilt-pale, #e6d6b4); } .ds-cart-count { position: absolute; top: 6px; right: -8px; min-width: 18px; height: 18px; padding: 0 4px; display: flex; align-items: center; justify-content: center; background: var(--color-gilt, #c9a96e); color: var(--color-forest-deep, #16291f); font-size: 10px; font-weight: 500; font-variant-numeric: tabular-nums; }"
     },
     {
       "name": "Product Card",
       "kind": "card",
-      "refersTo": "card-product",
-      "description": "Portrait photo, category label, serif name and price.",
-      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-img\"></div><div class=\"ds-card-meta\"><div><p class=\"ds-card-cat\">Backpacks</p><h3 class=\"ds-card-name\">City Leather Backpack</h3></div><p class=\"ds-card-price\">€199</p></div></a>",
-      "css": ".ds-card { display: block; width: 240px; text-decoration: none; } .ds-card-img { aspect-ratio: 4 / 5; border-radius: 4px; background: linear-gradient(160deg, #f3ece2, #e7dccd); } .ds-card-meta { margin-top: 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .ds-card-cat { margin: 0; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: #7d6b5d; } .ds-card-name { margin: 4px 0 0; font-family: 'Cormorant Garamond', ui-serif, Georgia, serif; font-size: 20px; font-weight: 500; line-height: 1.12; color: #2e211a; transition: color 150ms; } .ds-card:hover .ds-card-name { color: #9a4e1c; } .ds-card-price { margin: 20px 0 0; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: #6f4e37; }"
+      "description": "A bag on the shelf: 4:5 frame on plinth ivory, slow hover zoom, Cormorant name, tabular price and square swatches.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-frame\"><div class=\"ds-card-img\"></div></div><h3 class=\"ds-card-name\">The Héritage Tote</h3><div class=\"ds-card-meta\"><span class=\"ds-card-price\">₹4,990</span><span class=\"ds-swatches\"><i style=\"background:#5a1f24\"></i><i style=\"background:#1d1a18\"></i></span></div></a>",
+      "css": ".ds-card { display: block; width: 240px; color: var(--color-espresso, #3b2a20); text-decoration: none; } .ds-card-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-ivory-deep, #ece5da); } .ds-card-img { position: absolute; inset: 0; background: linear-gradient(160deg, #d9cdbb, #c8b9a3); transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-card:hover .ds-card-img { transform: scale(1.04); } .ds-card-name { margin: 16px 0 0; font-family: 'Cormorant Garamond', ui-serif, Georgia, serif; font-size: 23px; font-weight: 500; line-height: 1.375; transition: color 300ms; } .ds-card:hover .ds-card-name { color: var(--color-forest, #1f3a2e); } .ds-card:focus-visible { outline: 2px solid var(--color-gilt-ink, #7d6234); outline-offset: 4px; } .ds-card-meta { margin-top: 4px; display: flex; justify-content: space-between; align-items: center; } .ds-card-price { font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-variant-numeric: tabular-nums lining-nums; } .ds-swatches { display: flex; gap: 6px; } .ds-swatches i { display: block; width: 14px; height: 14px; border: 1px solid rgb(59 42 32 / 0.2); }"
     },
     {
       "name": "Status Badge",
       "kind": "chip",
-      "refersTo": "badge-status",
-      "description": "Order status pill tinted by status color.",
-      "html": "<span class=\"ds-badge ds-badge-paid\">Paid</span> <span class=\"ds-badge ds-badge-shipped\">Shipped</span> <span class=\"ds-badge ds-badge-cancelled\">Cancelled</span>",
-      "css": ".ds-badge { display: inline-block; border-radius: 9999px; padding: 4px 12px; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.025em; } .ds-badge-paid { background: rgb(79 107 58 / 0.1); color: #4f6b3a; } .ds-badge-shipped { background: rgb(201 162 126 / 0.25); color: #7a3d15; } .ds-badge-cancelled { background: rgb(162 59 42 / 0.1); color: #a23b2a; }"
+      "refersTo": "status-badge",
+      "description": "Square hairline order-status label in 10px tracked capitals.",
+      "html": "<span class=\"ds-badge ds-badge-shipped\">Shipped</span> <span class=\"ds-badge ds-badge-delivered\">Delivered</span>",
+      "css": ".ds-badge { display: inline-block; padding: 4px 10px; border: 1px solid; border-radius: 0; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; } .ds-badge-shipped { border-color: var(--color-gilt, #c9a96e); color: var(--color-gilt-ink, #7d6234); } .ds-badge-delivered { border-color: var(--color-forest, #1f3a2e); background: var(--color-forest, #1f3a2e); color: var(--color-ivory, #f5f1eb); }"
     },
     {
-      "name": "Wordmark",
+      "name": "Moulding Band",
       "kind": "custom",
-      "refersTo": "wordmark",
-      "description": "House of SV text logo with italic accent 'of'.",
-      "html": "<span class=\"ds-logo\"><span class=\"ds-logo-a\">House</span><span class=\"ds-logo-of\">of</span><span class=\"ds-logo-b\">SV</span></span>",
-      "css": ".ds-logo { display: inline-flex; align-items: baseline; font-family: 'Cormorant Garamond', ui-serif, Georgia, serif; font-size: 30px; line-height: 1; color: #2e211a; } .ds-logo-a { font-weight: 300; letter-spacing: 0.04em; } .ds-logo-of { margin: 0 0.25em; font-size: 0.82em; font-style: italic; font-weight: 400; color: #9a4e1c; } .ds-logo-b { font-weight: 500; letter-spacing: 0.06em; }"
+      "description": "Full-width forest band bounded by gilt mouldings, with signage step names divided by gilt hairlines.",
+      "html": "<section class=\"ds-band\"><div class=\"ds-band-moulding\"></div><ol class=\"ds-steps\"><li><h3>Cut</h3><p>Each panel is cut from genuine leather.</p></li><li><h3>Stitch</h3><p>Seams are stitched to hold their line.</p></li></ol><div class=\"ds-band-moulding\"></div></section>",
+      "css": ".ds-band { background: var(--color-forest, #1f3a2e); } .ds-band-moulding { height: 5px; border-block: 1px solid var(--color-gilt, #c9a96e); box-shadow: inset 0 3px 0 -2px color-mix(in oklab, #c9a96e 45%, transparent), inset 0 -3px 0 -2px color-mix(in oklab, #c9a96e 45%, transparent); } .ds-steps { list-style: none; margin: 48px 24px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgb(201 169 110 / 0.3); border: 1px solid rgb(201 169 110 / 0.3); } .ds-steps li { background: var(--color-forest, #1f3a2e); padding: 28px; } .ds-steps h3 { margin: 0; font-family: 'Cormorant Garamond', ui-serif, Georgia, serif; font-size: 22px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.32em; color: var(--color-gilt, #c9a96e); } .ds-steps p { margin: 12px 0 0; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.65; color: var(--color-sage, #b9c4bc); }"
+    },
+    {
+      "name": "Shop Window",
+      "kind": "custom",
+      "description": "Hero window: forest joinery frame with a gilt bead, lettering on the glass over window light.",
+      "html": "<div class=\"ds-window\"><div class=\"ds-window-glass\"><h1>The quiet beauty of individuality.</h1><p>Genuine leather handbags, imagined in Paris and crafted in India.</p></div></div>",
+      "css": ".ds-window { position: relative; border: 10px solid var(--color-forest-deep, #16291f); background: radial-gradient(120% 80% at 85% 40%, #2b4a3c 0%, #16291f 70%); min-height: 320px; display: flex; align-items: flex-end; } .ds-window::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--color-gilt, #c9a96e); box-shadow: inset 0 0 0 3px rgb(22 41 31 / 0.55), inset 0 0 0 4px color-mix(in oklab, #c9a96e 40%, transparent); pointer-events: none; } .ds-window-glass { padding: 32px; } .ds-window-glass h1 { margin: 0; font-family: 'Cormorant Garamond', ui-serif, Georgia, serif; font-style: italic; font-weight: 400; font-size: 48px; line-height: 0.98; color: var(--color-ivory, #f5f1eb); } .ds-window-glass p { margin: 16px 0 0; max-width: 24rem; font-family: Jost, ui-sans-serif, system-ui, sans-serif; font-size: 15px; line-height: 1.65; color: var(--color-gilt-pale, #e6d6b4); }"
     }
   ],
   "narrative": {
-    "northStar": "The Leather Atelier",
-    "overview": "House of SV feels like walking into a quiet leather workshop at the end of the afternoon. Warm hides, brass and cream paper. Nothing hurries you. The interface acts as the workbench, and the photography is the work laid on it. Surfaces stay calm and nearly flat, type is light and spaced out, and the warm leather palette carries the brand, not ornament.\n\nDensity is low and generous. Sections breathe with 80px of vertical space between them, and product photography gets tall portrait frames (4:5). Copy stays short. Large display headlines are set in a light Cormorant Garamond. Small Jost labels in spaced-out capitals guide navigation and actions. An italic cognac accent word, as in the \"of\" of the wordmark or the second line of the hero, is the system's one flourish.\n\nMotion is unhurried and only reveals content: elements fade and rise gently into place, and images settle from a slight zoom. Visitors who prefer reduced motion see everything at once, with nothing hidden.",
+    "northStar": "Rue Vitrine",
+    "overview": "The storefront is its own boutique front on a Paris street. A forest-painted façade carries the sign, the shop window and the footer; gilt is the lettering and the mouldings on that paint; behind the glass is an ivory interior where the bags sit on deeper-ivory plinths in fixed 4:5 frames. The visitor stops at the window, reads the sign and steps inside. Every surface belongs to one of those three materials: painted joinery, gilt, or ivory shelving.\n\nDensity is unhurried. Sections breathe on 80 to 144px of vertical rhythm, headlines are set large in Cormorant Garamond, and the Jost voice underneath is the shop assistant: small, plain, helpful. Signage (the wordmark, the craft step names, the closing on Our Story) is Cormorant capitals with very wide tracking. Nothing is rounded, nothing floats, and the only gradient on the storefront is the window light falling across the hero photograph.\n\nMotion is authored, rare and reveal-only. Home has one scrubbed \"stepping inside\" moment as the window scrolls away; Our Story has a thin gilt crescent that rises and draws itself once, with its blocks fading up as they enter. Everything is visible without JavaScript and at rest under reduced motion.",
     "keyCharacteristics": [
-      "Warm cream ground with leather-toned accents. No cool greys or blues anywhere.",
-      "Light serif display type paired with small, widely spaced uppercase sans labels.",
-      "Near-flat surfaces, separated by tone and thin sand borders rather than shadow.",
-      "Pill-shaped actions next to softly squared imagery.",
-      "Portrait (4:5) product photography as the main visual material.",
-      "Slow, reveal-only motion that respects reduced-motion settings."
+      "Three materials only: forest façade, gilt lettering and hairlines, ivory interior.",
+      "Square everything: plaques, fields, swatches, badges, frames (0px radius).",
+      "Flat surfaces; depth is drawn with gilt mouldings and window joinery, not shadow.",
+      "Bags always sit in 4:5 frames on ivory-deep.",
+      "Large Cormorant headlines with no label above them; Jost for everything functional.",
+      "One authored motion per page, reduced-motion safe."
     ],
     "rules": [
-      { "name": "The Single Hide Rule", "body": "Cognac is the only saturated accent. Never add a second accent hue. When something needs more emphasis, step through espresso, saddle and tan instead.", "section": "colors" },
-      { "name": "The Warm Ground Rule", "body": "Every neutral is warm. A pure white (#ffffff) or a cool grey never becomes a surface. The only white allowed is the translucent fill inside inputs (70% white over cream).", "section": "colors" },
-      { "name": "The Eyebrow-Then-Serif Rule", "body": "Every major section opens with a cognac eyebrow followed by a serif headline. Never stack two serif headings without that small sans line between them.", "section": "typography" },
-      { "name": "The Whisper Caps Rule", "body": "Uppercase text is always 10–11px, weight 500, with at least 0.18em tracking. Never set large or bold text in all caps.", "section": "typography" },
-      { "name": "The Flat Workbench Rule", "body": "Cards and tiles never cast shadows at rest or on hover. Hover feedback is a color shift or a slow 3% image zoom, never lift.", "section": "elevation" }
+      { "name": "The Gilt Ink Rule", "body": "Champagne gilt is never small text on ivory (2:1). When gilt must be read on an ivory ground, use Gilt Ink (5.1:1).", "section": "colors" },
+      { "name": "The Lettering, Not Fill Rule", "body": "Gilt is lettering, hairlines and frames. It becomes a fill only as a hover response on a gilt plaque or as the tiny cart count chip; it is never a surface behind body text.", "section": "colors" },
+      { "name": "The Three Materials Rule", "body": "A surface is forest paint, gilt detail or ivory interior. Forest bands are bounded by gilt mouldings top and bottom.", "section": "colors" },
+      { "name": "The Heading Carries Itself Rule", "body": "Storefront sections never put a tracked label or eyebrow above a heading; the heading stands alone. (A legacy eyebrow style survives for admin and auth screens only.)", "section": "typography" },
+      { "name": "The Signage Rule", "body": "Wide-tracked Cormorant capitals are reserved for signage: the wordmark and short names lettered on forest. Running text is never set in signage.", "section": "typography" },
+      { "name": "The Drawn Depth Rule", "body": "Surfaces carry no drop shadows. Separation comes from a gilt moulding, a joinery frame, a shelf line or a change of material. The floating chat button is the single exception.", "section": "elevation" }
     ],
     "dos": [
-      "Do start every new color decision from the token set in `globals.css` (`@theme`). Change a token there instead of hard-coding a hex.",
-      "Do open sections with the cognac eyebrow (11px, 0.32em) followed by a serif headline.",
-      "Do frame product photography at 4:5 with 4px corners on an ivory placeholder.",
-      "Do keep actions as pills built from the shared `button` styles in `src/components/ui/styles.ts`.",
-      "Do keep motion reveal-only, with a power3.out ease and a 0.8–1.2s duration, and always skip it for prefers-reduced-motion."
+      "Do set every plaque, field, swatch, badge and frame square (0px radius).",
+      "Do use Gilt Ink (#7d6234) whenever a gilt tone must be read on ivory; keep Champagne Gilt (#c9a96e) for lettering and hairlines on forest.",
+      "Do bound every full-width forest band with a 5px gilt moulding top and bottom.",
+      "Do put every bag in a 4:5 frame on Plinth Ivory (#ece5da).",
+      "Do let a section heading stand alone, large in Cormorant, with its copy beside or below it.",
+      "Do keep motion reveal-only and once: ease-out-quint (cubic-bezier(0.22, 1, 0.36, 1)) or power3.out over about 1.1 to 1.2s, slower (2.6 to 3.2s) only for the Our Story crescent, gated on prefers-reduced-motion with content visible by default.",
+      "Do use the secondary text tone of the ground: Muted Umber on ivory, Sage on forest."
     ],
     "donts": [
-      "Don't introduce cool greys, blues, neon or a dark SaaS look. The atelier is never cold or techy.",
-      "Don't add red sale banners, countdown timers, flashing badges or crowded promo strips. It is not a discount store.",
-      "Don't use distressed textures, stitching graphics, branded-leather or cowboy motifs. It is not rustic or western.",
-      "Don't give cards heavy drop shadows, gloss or hover lift. Popovers may use only `shadow-sm`.",
-      "Don't add a second accent color alongside cognac.",
-      "Don't set large or bold text in all caps."
+      "Don't use rounded corners or pill buttons anywhere on the storefront.",
+      "Don't set Champagne Gilt as small text on ivory.",
+      "Don't put a tracked label or eyebrow above a storefront heading.",
+      "Don't add drop shadows to cards, panels or sheets; the floating chat button is the only shadowed element.",
+      "Don't use gradients except the window light across the hero photograph.",
+      "Don't fill a surface with gilt behind text; gilt fills only on a gilt plaque's hover and the cart count chip.",
+      "Don't add a second scroll-driven moment to a page that already has one.",
+      "Don't use the legacy alias names (cream, sand, tan, cognac, cognac-dark, saddle) on new storefront surfaces."
     ]
   }
 }

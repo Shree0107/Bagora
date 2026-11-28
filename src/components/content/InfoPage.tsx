@@ -17,7 +17,7 @@ export function InfoPage({
         <div className="moulding h-[5px]" aria-hidden />
       </header>
       <div className={`${container} grid gap-14 py-16 sm:py-20 lg:grid-cols-12`}>
-        <div className="prose-verane lg:col-span-7">{children}</div>
+        <div className="prose-yalune lg:col-span-7">{children}</div>
         {aside && <aside className="lg:col-span-4 lg:col-start-9">{aside}</aside>}
       </div>
     </div>
