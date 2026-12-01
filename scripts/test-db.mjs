@@ -25,8 +25,9 @@ if (!process.argv.includes("--no-reset")) {
 
 const dir = join(import.meta.dirname, "..", "supabase");
 const from = Number(process.argv.find((a) => a.startsWith("--from="))?.slice(7) ?? 0);
+const to = Number(process.argv.find((a) => a.startsWith("--to="))?.slice(5) ?? 99);
 const files = readdirSync(dir)
-  .filter((f) => /^\d{2}_.*\.sql$/.test(f) && Number(f.slice(0, 2)) >= from)
+  .filter((f) => /^\d{2}_.*\.sql$/.test(f) && Number(f.slice(0, 2)) >= from && Number(f.slice(0, 2)) <= to)
   .sort();
 
 const client = new pg.Client({ connectionString: url });

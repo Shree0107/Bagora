@@ -334,14 +334,6 @@ $$;
 revoke execute on function public.record_inventory_movement(uuid, integer, public.inventory_movement_type, text, text, uuid, uuid, integer, uuid) from public, anon, authenticated;
 grant  execute on function public.record_inventory_movement(uuid, integer, public.inventory_movement_type, text, text, uuid, uuid, integer, uuid) to service_role;
 
--- Opening balances: today's stock becomes the first receipt of every colour.
-insert into public.inventory_movements (variant_id, quantity, type, balance_after, reference, reason)
-select v.id, v.stock_on_hand, 'purchase_receipt', v.stock_on_hand, 'OPENING-BALANCE',
-       'Opening stock when the ledger started'
-from public.product_variants v
-where v.stock_on_hand > 0
-  and not exists (select 1 from public.inventory_movements m where m.variant_id = v.id);
-
 -- Every colour whose stock does not equal the sum of its movements (should be none).
 create or replace function public.inventory_ledger_mismatches()
 returns table (variant_id uuid, sku text, stock_on_hand integer, ledger_sum integer)
@@ -386,6 +378,45 @@ revoke execute on function public.order_variant_lines(uuid) from public, anon, a
 grant  execute on function public.order_variant_lines(uuid) to service_role;
 
 alter table public.orders add column if not exists stock_conflict boolean not null default false;
+
+-- Opening balances (once, for colours with no movements yet).
+-- Orders that already took stock before the ledger (confirmed COD, paid,
+-- shipped, delivered) get their `sale` rows, so cancelling one later puts the
+-- stock back. The opening receipt is today's stock PLUS those units, so the
+-- ledger still adds up to exactly today's stock.
+do $$
+declare
+  r record;
+begin
+  if exists (select 1 from public.inventory_movements) then
+    return;  -- the ledger already started
+  end if;
+
+  create temporary table legacy_sales on commit drop as
+  select o.id as order_id, o.created_at, l.variant_id, l.qty
+  from public.orders o
+  cross join lateral public.order_variant_lines(o.id) l
+  where o.status::text in ('confirmed', 'paid', 'shipped', 'delivered');
+
+  insert into public.inventory_movements (variant_id, quantity, type, balance_after, reference, reason)
+  select v.id, v.stock_on_hand + coalesce(s.qty, 0), 'purchase_receipt', v.stock_on_hand + coalesce(s.qty, 0),
+         'OPENING-BALANCE', 'Opening stock when the ledger started'
+  from public.product_variants v
+  left join (select variant_id, sum(qty)::integer as qty from legacy_sales group by variant_id) s on s.variant_id = v.id
+  where v.stock_on_hand + coalesce(s.qty, 0) > 0
+  order by v.id;
+
+  for r in
+    select ls.*, v.stock_on_hand + sum(ls.qty) over (partition by ls.variant_id order by ls.created_at, ls.order_id
+             rows between current row and unbounded following) - ls.qty as balance
+    from legacy_sales ls
+    join public.product_variants v on v.id = ls.variant_id
+    order by ls.created_at, ls.order_id
+  loop
+    insert into public.inventory_movements (variant_id, quantity, type, balance_after, reference, reason, order_id)
+    values (r.variant_id, -r.qty, 'sale', r.balance, public.order_ref(r.order_id), 'Sold before the ledger started', r.order_id);
+  end loop;
+end $$;
 
 -- ---------------------------------------------------------------------------
 -- 5. Reservations (online checkout holds stock for 15 minutes)
