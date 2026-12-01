@@ -28,9 +28,21 @@ export const MARKET = {
 
 export const DEFAULT_MARKET: Market = "in";
 
-/** Price of a product (paise, GST incl.), or null if it isn't for sale. */
-export function priceFor(product: { price_inr_paise: number | null }): number | null {
-  return product.price_inr_paise;
+/**
+ * Price (paise, GST incl.), or null if the model isn't for sale. Pass the
+ * colour to apply its own price when it has one (else the model's price).
+ */
+export function priceFor(
+  product: { price_inr_paise: number | null },
+  variant?: { price_inr_paise?: number | null } | null,
+): number | null {
+  if (product.price_inr_paise === null) return null;
+  return variant?.price_inr_paise ?? product.price_inr_paise;
+}
+
+/** Pay-online saving: PREPAID_DISCOUNT_RATE of the subtotal, rounded to the rupee. */
+export function prepaidDiscount(subtotal: number, rate = 0.05): number {
+  return Math.round((subtotal * rate) / 100) * 100;
 }
 
 /** GST included in a GST-inclusive total, rounded to the paisa. */

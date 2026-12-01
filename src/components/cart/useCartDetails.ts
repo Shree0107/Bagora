@@ -5,6 +5,7 @@ import { useCart } from "./CartProvider";
 import { getCartDetailsAction } from "@/lib/cart/actions";
 import type { CartLineDetails } from "@/lib/cart/types";
 import { PREPAID_DISCOUNT_RATE } from "@/lib/config";
+import { prepaidDiscount } from "@/lib/markets";
 
 /**
  * Cart lines joined with fresh product data (price, colour, stock, image) from
@@ -47,5 +48,5 @@ export function useCartDetails() {
 
 /** Same rounding as the server (/api/checkout). */
 export function prepaidDiscountFor(subtotal: number): number {
-  return Math.round((subtotal * PREPAID_DISCOUNT_RATE) / 100) * 100;
+  return prepaidDiscount(subtotal, PREPAID_DISCOUNT_RATE);
 }

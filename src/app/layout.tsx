@@ -96,7 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LocaleProvider>
           {/* key resets the cart state when the user logs in or out */}
           <CartProvider key={user?.id ?? "guest"} userId={user?.id ?? null} initialLines={savedCart}>
-            <Header isLoggedIn={Boolean(user)} isAdmin={profile?.role === "admin"} />
+            <Header isLoggedIn={Boolean(user)} isAdmin={profile?.role === "admin" || profile?.role === "staff"} />
             <main id="main" className="flex-1">
               {children}
             </main>

@@ -6,10 +6,20 @@ import type { FormState } from "@/lib/auth-actions";
 import { ConfirmButton } from "./ConfirmButton";
 import { FAMILIES } from "./ProductForm";
 import { button, inputBase } from "@/components/ui/styles";
-import type { VariantSummary } from "@/types/database";
+import Link from "next/link";
+import type { ProductVariant } from "@/types/database";
 
-/** One row per colour (edit in place) plus an "add colour" row. */
-export function VariantEditor({ productId, variants }: Readonly<{ productId: string; variants: (VariantSummary & { sku?: string | null })[] }>) {
+type EditableVariant = Pick<
+  ProductVariant,
+  "id" | "colour_name" | "colour_hex" | "colour_family" | "sku" | "sort_order" | "is_active" | "price_inr_paise" | "stock_on_hand" | "available"
+>;
+
+/**
+ * One row per colour (edit in place) plus an "add colour" row. Stock is not
+ * edited here: it only changes through Inventory (receive, adjust, sales,
+ * returns) so every piece is accounted for.
+ */
+export function VariantEditor({ productId, variants }: Readonly<{ productId: string; variants: EditableVariant[] }>) {
   return (
     <div className="space-y-3">
       {variants.map((v) => (
@@ -20,7 +30,7 @@ export function VariantEditor({ productId, variants }: Readonly<{ productId: str
   );
 }
 
-function VariantRow({ productId, variant }: Readonly<{ productId: string; variant?: VariantSummary & { sku?: string | null } }>) {
+function VariantRow({ productId, variant }: Readonly<{ productId: string; variant?: EditableVariant }>) {
   const [state, action] = useActionState<FormState, FormData>(saveVariantAction, null);
   const cell = `${inputBase} w-full min-h-11! py-2!`;
   return (
@@ -43,12 +53,21 @@ function VariantRow({ productId, variant }: Readonly<{ productId: string; varian
           </select>
         </label>
         <label className="text-xs text-muted">
-          Stock
-          <input name="stock" type="number" min={0} defaultValue={variant?.stock ?? 0} className={cell} />
+          Colour price ₹
+          <input
+            name="priceInr"
+            type="number"
+            min={1}
+            step="1"
+            inputMode="numeric"
+            defaultValue={variant?.price_inr_paise ? variant.price_inr_paise / 100 : ""}
+            placeholder="Model price"
+            className={cell}
+          />
         </label>
         <label className="text-xs text-muted">
           SKU
-          <input name="sku" defaultValue={variant?.sku ?? ""} className={cell} />
+          <input name="sku" defaultValue={variant?.sku ?? ""} placeholder={variant ? "" : "Automatic"} className={`${cell} uppercase`} />
         </label>
         <label className="text-xs text-muted">
           Order
@@ -60,8 +79,22 @@ function VariantRow({ productId, variant }: Readonly<{ productId: string; varian
         </label>
         <button type="submit" className={`${button.secondary} ${button.small}`}>{variant ? "Save" : "Add colour"}</button>
       </form>
-      <div className="mt-2 flex items-center justify-between gap-4">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
         <p className={`text-sm ${state?.error ? "text-danger" : "text-success"}`} role="status">{state?.error ?? state?.success ?? ""}</p>
+        {variant ? (
+          <p className="tabular text-sm text-muted">
+            {variant.stock_on_hand} on hand · {variant.available} available ·{" "}
+            <Link href={`/admin/inventory/receive?variant=${variant.id}`} className="text-forest underline decoration-gilt underline-offset-4">
+              Receive
+            </Link>{" "}
+            ·{" "}
+            <Link href={`/admin/inventory/adjust?variant=${variant.id}`} className="text-forest underline decoration-gilt underline-offset-4">
+              Adjust
+            </Link>
+          </p>
+        ) : (
+          <p className="text-sm text-muted">New colours start at 0 pieces; add stock with Receive.</p>
+        )}
         {variant && (
           <form action={deleteVariantAction}>
             <input type="hidden" name="id" value={variant.id} />

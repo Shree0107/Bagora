@@ -8,7 +8,10 @@ import { isRazorpayConfigured, razorpayKeyId } from "@/lib/env";
 import { getLocale } from "@/lib/locale";
 import { rateLimit } from "@/lib/rate-limit";
 import { MAX_QTY_PER_ITEM, PREPAID_DISCOUNT_RATE, STORE_NAME } from "@/lib/config";
-import { includedTax, priceFor } from "@/lib/markets";
+import { includedTax, prepaidDiscount, priceFor } from "@/lib/markets";
+import { parseStockError, soldOutMessage } from "@/lib/inventory";
+import { flushStockAlerts } from "@/lib/stock-alerts";
+import { after } from "next/server";
 import { getShippingMethod, shippingCost } from "@/lib/shipping";
 import { toOrderAddress, validateAddress } from "@/lib/address";
 import type { Order } from "@/types/database";
@@ -26,7 +29,10 @@ import type { Order } from "@/types/database";
  *  4. Prices and stock per colour re-loaded from the database.
  *  5. Online: 5% prepaid discount, Razorpay order; paid only after server-side
  *     verification (/api/razorpay/verify or the webhook).
- *     COD: place_cod_order() reserves stock and confirms the order at once.
+ *     COD: place_cod_order() sells the stock and confirms the order at once.
+ *     Online: reserve_order_stock() holds the pieces for 15 minutes while the
+ *     customer pays; the payment turns the hold into a sale, and a failed or
+ *     abandoned payment releases it.
  */
 
 const bodySchema = z.object({
@@ -49,10 +55,6 @@ const bodySchema = z.object({
 type Fail = { error: string; code?: string; fieldErrors?: Record<string, string> };
 const fail = (body: Fail, status = 400) => NextResponse.json(body, { status });
 
-/** 5% of the subtotal, rounded to the rupee (same as the cart preview). */
-function prepaidDiscount(subtotal: number): number {
-  return Math.round((subtotal * PREPAID_DISCOUNT_RATE) / 100) * 100;
-}
 
 export async function POST(request: Request) {
   const { t } = await getLocale();
@@ -101,7 +103,7 @@ export async function POST(request: Request) {
   const { data: variants, error: variantsError } = await admin
     .from("product_variants")
     .select(
-      "id, product_id, colour_name, stock, is_active, products!inner(id, name, slug, price_inr_paise, is_active, product_images(url, sort_order, variant_id))",
+      "id, product_id, colour_name, stock:available, price_inr_paise, is_active, products!inner(id, name, slug, price_inr_paise, is_active, product_images(url, sort_order, variant_id))",
     )
     .in("id", [...quantities.keys()]);
   if (variantsError) return fail({ error: t("auth.err.generic") }, 500);
@@ -112,18 +114,21 @@ export async function POST(request: Request) {
     const p = v?.products as unknown as
       | { id: string; name: string; slug: string; price_inr_paise: number | null; is_active: boolean; product_images: { url: string; sort_order: number; variant_id: string | null }[] }
       | undefined;
-    const price = p ? priceFor(p) : null;
+    const price = p && v ? priceFor(p, v) : null;
     if (!v || !p || p.id !== productId || !v.is_active || !p.is_active || price === null) {
       return fail({ error: t("cart.unavailable"), code: "unavailable" });
     }
     if (quantity > v.stock) {
-      return fail({
-        error:
-          v.stock === 0
-            ? `${p.name} (${v.colour_name}): ${t("product.soldOut")}`
-            : `${p.name} (${v.colour_name}): ${t("cart.onlyAvailable", { count: v.stock })}`,
-        code: "stock",
-      });
+      return fail(
+        {
+          error:
+            v.stock === 0
+              ? soldOutMessage([`${p.name} – ${v.colour_name}`])
+              : `${p.name} – ${v.colour_name}: ${t("cart.onlyAvailable", { count: v.stock })}`,
+          code: "stock",
+        },
+        409,
+      );
     }
     const imgs = [...p.product_images].sort((a, b) => a.sort_order - b.sort_order);
     const image = (imgs.find((i) => i.variant_id === v.id) ?? imgs.find((i) => !i.variant_id) ?? imgs[0])?.url ?? null;
@@ -132,7 +137,7 @@ export async function POST(request: Request) {
 
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
   const shipping = shippingCost(method, subtotal);
-  const discount = paymentMethod === "razorpay" ? prepaidDiscount(subtotal) : 0;
+  const discount = paymentMethod === "razorpay" ? prepaidDiscount(subtotal, PREPAID_DISCOUNT_RATE) : 0;
   const total = subtotal + shipping - discount;
   if (total < 100) return fail({ error: t("auth.err.generic") }); // Razorpay minimum ₹1
 
@@ -195,13 +200,29 @@ export async function POST(request: Request) {
         Sentry.captureException(new Error(`place_cod_order failed: ${error.message}`), { tags: { area: "checkout-cod" } });
       }
       await admin.from("orders").delete().eq("id", order.id);
-      const stock = error.message.includes("insufficient_stock");
-      return fail({ error: stock ? t("checkout.stockChanged") : t("auth.err.generic"), code: stock ? "stock" : "cod_error" }, stock ? 409 : 500);
+      const soldOut = parseStockError(error.message);
+      return fail(
+        { error: soldOut ? soldOutMessage(soldOut) : t("auth.err.generic"), code: soldOut ? "stock" : "cod_error" },
+        soldOut ? 409 : 500,
+      );
     }
+    after(() => flushStockAlerts().catch(() => {}));
     return NextResponse.json({ provider: "cod", orderId: order.id });
   }
 
-  // 5c. Online: Razorpay order
+  // 5c. Online: hold the pieces for 15 minutes while the customer pays.
+  const { data: holdUntil, error: holdError } = await admin.rpc("reserve_order_stock", { p_order_id: order.id });
+  if (holdError) {
+    await admin.from("orders").delete().eq("id", order.id);
+    const soldOut = parseStockError(holdError.message);
+    if (!soldOut) Sentry.captureException(new Error(`reserve_order_stock failed: ${holdError.message}`), { tags: { area: "checkout-reserve" } });
+    return fail(
+      { error: soldOut ? soldOutMessage(soldOut) : t("auth.err.generic"), code: soldOut ? "stock" : "reserve_error" },
+      soldOut ? 409 : 500,
+    );
+  }
+
+  // 5d. Razorpay order
   try {
     const rzpOrder = await getRazorpay().orders.create({
       amount: total,
@@ -210,10 +231,11 @@ export async function POST(request: Request) {
       notes: { order_id: order.id },
     });
     await admin.from("orders").update({ razorpay_order_id: rzpOrder.id }).eq("id", order.id);
-    return NextResponse.json(razorpayPayload({ ...order, razorpay_order_id: rzpOrder.id }, user.email));
+    return NextResponse.json(razorpayPayload({ ...order, razorpay_order_id: rzpOrder.id }, user.email, holdUntil));
   } catch (err) {
     console.error(`razorpay order error for ${order.id}:`, err instanceof Error ? err.message : "unknown");
     Sentry.captureException(err, { tags: { area: "checkout-razorpay" } });
+    await admin.rpc("release_order_reservations", { p_order_id: order.id });
     await admin.from("orders").delete().eq("id", order.id);
     return fail({ error: t("auth.err.generic"), code: "provider_error" }, 502);
   }
@@ -237,14 +259,24 @@ async function resumeExisting(order: Order, email: string) {
     return NextResponse.json({ provider: "cod", orderId: order.id });
   }
   if (order.payment_provider === "razorpay" && order.razorpay_order_id) {
-    return NextResponse.json(razorpayPayload(order, email));
+    // Retry of the same checkout: renew (or re-take) the 15-minute hold first.
+    const { data: holdUntil, error } = await createAdminClient().rpc("reserve_order_stock", { p_order_id: order.id });
+    if (error) {
+      const soldOut = parseStockError(error.message);
+      if (soldOut) return fail({ error: soldOutMessage(soldOut), code: "stock" }, 409);
+      return fail({ error: "expired", code: "expired" }, 409);
+    }
+    return NextResponse.json(razorpayPayload(order, email, holdUntil));
   }
   return fail({ error: "expired", code: "expired" }, 409);
 }
 
-function razorpayPayload(order: Order, email: string) {
+function razorpayPayload(order: Order, email: string, holdUntil: string) {
   const addr = order.shipping_address as { name?: string; phone?: string } | null;
+  // Razorpay closes its window when our stock hold ends (min 60 s).
+  const holdSeconds = Math.max(60, Math.floor((Date.parse(holdUntil) - Date.now()) / 1000));
   return {
+    holdSeconds,
     provider: "razorpay" as const,
     orderId: order.id,
     keyId: razorpayKeyId(),

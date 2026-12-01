@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireStaff } from "@/lib/auth";
+import { CreateReturnForm } from "@/components/admin/inventory/StockForms";
 import { markCodCollectedAction, updateOrderStatusAction } from "@/lib/admin-actions";
 import { OrderSummary } from "@/components/order/OrderSummary";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -15,16 +16,25 @@ import { FormMessage } from "@/components/ui/FormMessage";
 export const metadata: Metadata = { title: "Order" };
 
 export default async function AdminOrderPage({ params, searchParams }: PageProps<"/admin/orders/[id]">) {
-  await requireAdmin();
+  const { isAdmin } = await requireStaff();
   const { id } = await params;
   const { error, updated } = await searchParams;
 
   const supabase = await createClient();
-  const { data: order } = await supabase.from("orders").select("*, order_items(*)").eq("id", id).maybeSingle();
+  const [{ data: order }, { data: returns }] = await Promise.all([
+    supabase.from("orders").select("*, order_items(*)").eq("id", id).maybeSingle(),
+    supabase.from("order_returns").select("id, order_item_id, quantity, status, created_at").eq("order_id", id).order("created_at"),
+  ]);
   if (!order) notFound();
 
   const { order_items, ...orderRow } = order;
   const cod = order.payment_provider === "cod";
+  const canReturn = ["shipped", "delivered", "cancelled"].includes(order.status);
+  const returnable = order_items.map((i) => ({
+    id: i.id,
+    label: `${i.product_name}${i.colour_name ? ` – ${i.colour_name}` : ""}`,
+    returnable: i.quantity - (returns ?? []).filter((r) => r.order_item_id === i.id).reduce((s, r) => s + r.quantity, 0),
+  }));
   const row = (dt: string, dd: React.ReactNode) => (
     <div>
       <dt className="text-xs uppercase tracking-wider text-muted">{dt}</dt>
@@ -46,6 +56,13 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
       <aside className="space-y-8 lg:pt-11">
         {typeof error === "string" && <FormMessage error={`Not changed: ${error}`} />}
         {updated && !error && <FormMessage success="Order updated." />}
+        {order.stock_conflict && (
+          <p role="alert" className="border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
+            Paid, but the stock was already gone when the payment arrived. Refund in Razorpay (or receive stock and
+            ship), then contact the customer.
+          </p>
+        )}
+        {isAdmin && (
         <form action={updateOrderStatusAction} className="space-y-3 border border-line p-6">
           <input type="hidden" name="id" value={order.id} />
           <label htmlFor="status" className={label}>Order status</label>
@@ -60,10 +77,38 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           <p className="text-xs text-muted">
             Online payments are confirmed automatically by Razorpay; those orders need a confirmed payment before shipping.
             COD orders are confirmed at checkout and can ship right away. Changing the status never refunds or charges.
+            Cancelling before shipping puts the stock back automatically; after shipping, record a return when the
+            parcel comes back.
           </p>
         </form>
+        )}
 
-        {cod && order.payment_status !== "paid" && (
+        {canReturn && (
+          <section className="space-y-3 border border-line p-6" aria-labelledby="return-heading">
+            <h2 id="return-heading" className={label}>
+              Parcel came back?
+            </h2>
+            <CreateReturnForm orderId={order.id} items={returnable} />
+            {(returns?.length ?? 0) > 0 && (
+              <ul className="space-y-1 border-t border-line pt-3 text-xs text-muted">
+                {returns!.map((r) => (
+                  <li key={r.id}>
+                    {r.quantity} × {returnable.find((i) => i.id === r.order_item_id)?.label}:{" "}
+                    {r.status === "pending" ? (
+                      <Link href="/admin/inventory/returns" className="underline underline-offset-4">
+                        waiting for Restock / Damaged
+                      </Link>
+                    ) : (
+                      r.status
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {isAdmin && cod && order.payment_status !== "paid" && (
           <form action={markCodCollectedAction} className="space-y-3 border border-line p-6">
             <input type="hidden" name="id" value={order.id} />
             <p className="text-sm text-espresso">Cash on delivery: mark as paid once the courier has collected the money (after shipping).</p>

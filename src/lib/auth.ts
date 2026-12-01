@@ -38,6 +38,18 @@ export async function requireAdmin() {
   return { user, profile };
 }
 
+/**
+ * The shop team: admin OR staff. Use for stock, returns and order views.
+ * Staff never reach price, product, settings or export screens (requireAdmin),
+ * and the database enforces the same split with RLS.
+ */
+export async function requireStaff() {
+  const user = await requireUser("/admin");
+  const profile = await getCurrentProfile();
+  if (profile?.role !== "admin" && profile?.role !== "staff") notFound();
+  return { user, profile, isAdmin: profile.role === "admin" };
+}
+
 /** Only allow redirects to paths on this site (prevents open redirects). */
 export function safeNextPath(next: unknown, fallback = "/account"): string {
   if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//")) {

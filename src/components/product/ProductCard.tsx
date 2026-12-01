@@ -34,7 +34,7 @@ export function ProductCard({
             />
           )}
           {soldOut && (
-            <span className="plate-label absolute top-3 left-3 bg-ivory/90 px-3 py-1.5 text-espresso">Back soon</span>
+            <span className="plate-label absolute top-3 left-3 bg-ivory/90 px-3 py-1.5 text-espresso">Out of stock</span>
           )}
         </div>
         <h3 className="mt-4 font-display text-[21px] leading-snug text-espresso transition-colors group-hover:text-forest sm:text-[23px]">

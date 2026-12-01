@@ -5,7 +5,7 @@ import type { Category, ColourFamily, ProductWithImages, Review, VariantSummary 
 
 /** Columns selected for product cards / detail pages. */
 const PRODUCT_SELECT =
-  "*, product_images(id, url, alt, sort_order, variant_id), product_variants(id, colour_name, colour_hex, colour_family, stock, sort_order, is_active), categories(name, slug)" as const;
+  "*, product_images(id, url, alt, sort_order, variant_id), product_variants(id, colour_name, colour_hex, colour_family, stock:available, price_inr_paise, sort_order, is_active), categories(name, slug)" as const;
 
 export type SortOption = "featured" | "newest" | "price_asc" | "price_desc";
 

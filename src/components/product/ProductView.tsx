@@ -10,7 +10,8 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 import { PREPAID_DISCOUNT_RATE } from "@/lib/config";
 
 type Img = { id: string; url: string; alt: string; variant_id: string | null };
-type Variant = { id: string; colour_name: string; colour_hex: string; stock: number; slug: string };
+/** stock = pieces available to buy now; price = this colour's price (paise) or null when not for sale. */
+type Variant = { id: string; colour_name: string; colour_hex: string; stock: number; price: number | null; slug: string };
 
 /**
  * The product's gallery + purchase panel. Owns the chosen colour: swatches
@@ -42,6 +43,7 @@ export function ProductView({
   const pathname = usePathname();
   const [variantId, setVariantId] = useState(initialVariantId);
   const variant = variants.find((v) => v.id === variantId) ?? variants[0] ?? null;
+  const shownPrice = variant ? variant.price : price;
 
   const own = images.filter((i) => variant && i.variant_id === variant.id);
   const shared = images.filter((i) => !i.variant_id);
@@ -75,9 +77,9 @@ export function ProductView({
             </a>
           )}
 
-          {price !== null ? (
+          {shownPrice !== null ? (
             <div className="mt-5">
-              <p className="tabular text-2xl text-espresso">{money(price)}</p>
+              <p className="tabular text-2xl text-espresso">{money(shownPrice)}</p>
               <p className="mt-1 text-sm text-muted">
                 Inclusive of GST. {Math.round(PREPAID_DISCOUNT_RATE * 100)}% off when you pay online.
               </p>
@@ -100,7 +102,7 @@ export function ProductView({
                       type="button"
                       onClick={() => choose(v)}
                       aria-pressed={active}
-                      aria-label={`${v.colour_name}${v.stock <= 0 ? ", back soon" : ""}`}
+                      aria-label={`${v.colour_name}${v.stock <= 0 ? ", out of stock" : ""}`}
                       title={v.colour_name}
                       className={`relative h-11 w-11 border transition-[outline-color] ${
                         active ? "border-forest outline outline-1 outline-offset-[3px] outline-forest" : "border-espresso/20 hover:border-espresso/50"
@@ -120,7 +122,7 @@ export function ProductView({
             </fieldset>
           )}
 
-          {variant && price !== null && (
+          {variant && shownPrice !== null && (
             <div className="mt-8">
               <AddToCart
                 key={variant.id}

@@ -38,7 +38,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
             <p className="mt-3 text-[15px] text-muted">{user.email}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {profile?.role === "admin" && (
+            {(profile?.role === "admin" || profile?.role === "staff") && (
               <Link href="/admin" className={`${button.dark} ${button.small}`}>Admin</Link>
             )}
             <Link href="/forgot-password" className={`${button.secondary} ${button.small}`}>Change password</Link>

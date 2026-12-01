@@ -44,7 +44,14 @@ export default async function EditProductPage({ params, searchParams }: PageProp
 
       <section className="mb-12">
         <h2 className="font-display text-2xl text-espresso">Colours &amp; stock</h2>
-        <p className="mt-1 mb-4 text-sm text-muted">Each colour has its own stock. Customers choose a colour on the product page.</p>
+        <p className="mt-1 mb-4 text-sm text-muted">
+          Each colour has its own stock and, optionally, its own price (leave empty to use the model price). Stock
+          changes only through{" "}
+          <Link href="/admin/inventory" className="text-forest underline decoration-gilt underline-offset-4">
+            Inventory
+          </Link>
+          .
+        </p>
         <VariantEditor productId={product.id} variants={variants} />
       </section>
 
@@ -78,7 +85,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
         <h2 className="font-display text-2xl text-danger">Delete product</h2>
         <p className="mt-2 text-sm text-muted">
           This removes the product, its colours and photos. Past orders keep their own copy of the name and price.
-          To hide it temporarily instead, untick &quot;Visible in shop&quot;.
+          A bag with stock history (receipts, sales, returns) can&apos;t be deleted: untick &quot;Visible in shop&quot; to hide it.
         </p>
         <form action={deleteProductAction} className="mt-4">
           <input type="hidden" name="id" value={product.id} />

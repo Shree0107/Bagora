@@ -53,6 +53,25 @@ export function razorpayKeySecret(): string {
   return required("RAZORPAY_KEY_SECRET", process.env.RAZORPAY_KEY_SECRET);
 }
 
+/**
+ * Low-stock emails (Resend). Null until RESEND_API_KEY and ADMIN_ALERT_EMAIL
+ * are set: alerts then wait in the stock_alerts table and go out once they are.
+ */
+export function alertEmailSettings(): { apiKey: string; from: string; to: string[] } | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = (process.env.ADMIN_ALERT_EMAIL ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!apiKey || to.length === 0) return null;
+  return { apiKey, from: process.env.ALERT_EMAIL_FROM || "YALUNE Stock <onboarding@resend.dev>", to };
+}
+
+/** Server only. Shared secret for /api/cron/* (Vercel Cron sends it as a Bearer token). */
+export function cronSecret(): string | null {
+  return process.env.CRON_SECRET || null;
+}
+
 /** Server only. Secret you set when creating the Razorpay webhook. */
 export function razorpayWebhookSecret(): string {
   return required("RAZORPAY_WEBHOOK_SECRET", process.env.RAZORPAY_WEBHOOK_SECRET);

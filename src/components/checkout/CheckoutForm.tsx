@@ -26,6 +26,8 @@ type RazorpayPayload = {
   currency: string;
   name: string;
   prefill: { name: string; email: string; contact: string };
+  /** Seconds left on the stock hold; Razorpay closes the payment window then. */
+  holdSeconds: number;
 };
 type CheckoutResponse =
   | RazorpayPayload
@@ -147,6 +149,7 @@ export function CheckoutForm({
       name: p.name,
       description: "Genuine leather handbags",
       prefill: p.prefill,
+      timeout: p.holdSeconds,
       theme: { color: "#1f3a2e" },
       config: {
         display: {

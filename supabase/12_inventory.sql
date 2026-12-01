@@ -82,6 +82,8 @@ alter table public.product_variants add column if not exists reserved_quantity i
 alter table public.product_variants add column if not exists price_inr_paise  integer;
 -- Read-only alias so code that still reads `stock` keeps working. Drop once nothing uses it.
 alter table public.product_variants add column if not exists stock integer generated always as (stock_on_hand) stored;
+-- What a customer can buy right now.
+alter table public.product_variants add column if not exists available integer generated always as (stock_on_hand - reserved_quantity) stored;
 
 do $$ begin
   alter table public.product_variants add constraint product_variants_reserved_check
@@ -174,7 +176,7 @@ do $$ begin
     check (sku ~ '^YAL-[A-Z0-9]+-[A-Z0-9]+$');
 exception when duplicate_object then null; end $$;
 
--- products.stock = SUM of active colours' stock on hand (listings / filters).
+-- products.stock = SUM of active colours' AVAILABLE stock (listings, "in stock" filter).
 create or replace function public.sync_product_stock()
 returns trigger
 language plpgsql
@@ -185,18 +187,24 @@ declare
   v_product uuid := coalesce(new.product_id, old.product_id);
 begin
   update public.products p
-  set stock = coalesce((select sum(v.stock_on_hand) from public.product_variants v
+  set stock = coalesce((select sum(v.stock_on_hand - v.reserved_quantity) from public.product_variants v
                         where v.product_id = v_product and v.is_active), 0)
   where p.id = v_product;
   if tg_op = 'UPDATE' and old.product_id is distinct from new.product_id then
     update public.products p
-    set stock = coalesce((select sum(v.stock_on_hand) from public.product_variants v
+    set stock = coalesce((select sum(v.stock_on_hand - v.reserved_quantity) from public.product_variants v
                           where v.product_id = old.product_id and v.is_active), 0)
     where p.id = old.product_id;
   end if;
   return null;
 end;
 $$;
+
+update public.products p
+set stock = coalesce((select sum(v.stock_on_hand - v.reserved_quantity) from public.product_variants v
+                      where v.product_id = p.id and v.is_active), 0)
+where p.stock is distinct from coalesce((select sum(v.stock_on_hand - v.reserved_quantity) from public.product_variants v
+                      where v.product_id = p.id and v.is_active), 0);
 
 -- ---------------------------------------------------------------------------
 -- 3. The ledger

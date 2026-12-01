@@ -5,8 +5,12 @@ import { useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
 import { button } from "@/components/ui/styles";
 import { MAX_QTY_PER_ITEM } from "@/lib/config";
+import { shopAvailability } from "@/lib/inventory";
 
-/** Add one colour of a bag to the bag. Quantity lives in the bag page. */
+/**
+ * Add one colour of a bag to the bag. `stock` is what can be bought now
+ * (pieces held in other shoppers' checkouts are already taken off).
+ */
 export function AddToCart({
   productId,
   variantId,
@@ -19,14 +23,17 @@ export function AddToCart({
   const inCart = lines.find((l) => l.variantId === variantId)?.quantity ?? 0;
   const max = Math.min(stock, MAX_QTY_PER_ITEM);
   const canAdd = inCart < max;
+  const availability = shopAvailability(stock);
 
-  if (stock <= 0) {
+  if (availability.state === "out") {
     return (
       <div>
-        <button type="button" disabled className={`${button.primary} w-full`}>
-          {colourName}: back soon
+        <button type="button" disabled aria-disabled className={`${button.primary} w-full`}>
+          Out of stock
         </button>
-        <p className="mt-3 text-sm text-muted">This colour is being remade. Choose another colour, or ask us when it returns.</p>
+        <p className="mt-3 text-sm text-muted">
+          {colourName} is out of stock while we make more. Choose another colour, or ask us when it returns.
+        </p>
       </div>
     );
   }
@@ -54,7 +61,7 @@ export function AddToCart({
             </Link>
           </>
         )}
-        {!added && stock <= 3 && `Only ${stock} left in ${colourName}.`}
+        {!added && availability.state === "low" && `${availability.text} in ${colourName}.`}
       </p>
     </div>
   );

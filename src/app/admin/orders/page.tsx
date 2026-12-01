@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireStaff } from "@/lib/auth";
 import { formatDateTime, orderNumber } from "@/lib/format";
 import { PROVIDER_NAME, formatMoney } from "@/lib/markets";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -20,7 +20,7 @@ const FILTERS: { value: OrderStatus | "all"; label: string }[] = [
 ];
 
 export default async function AdminOrdersPage({ searchParams }: PageProps<"/admin/orders">) {
-  await requireAdmin();
+  await requireStaff();
   const { status } = await searchParams;
   const active = FILTERS.find((f) => f.value === status)?.value ?? "all";
   const href = (s: string) => (s === "all" ? "/admin/orders" : `/admin/orders?status=${s}`);

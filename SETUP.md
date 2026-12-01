@@ -15,11 +15,12 @@ Follow the steps in order the first time. Each step says how to check it worked.
 6. [Razorpay: online payments](#6-razorpay-online-payments)
 7. [Cash on Delivery: how orders flow](#7-cash-on-delivery-how-orders-flow)
 8. [Products and photos](#8-products-and-photos)
-9. [Changing colours, fonts and store settings](#9-changing-colours-fonts-and-store-settings)
-10. [Deploy to Vercel](#10-deploy-to-vercel)
-11. [Error monitoring (Sentry)](#11-error-monitoring-sentry)
-12. [Go-live checklist](#12-go-live-checklist)
-13. [Troubleshooting](#13-troubleshooting)
+9. [Inventory: stock, deliveries, returns and the weekly count](#9-inventory-stock-deliveries-returns-and-the-weekly-count)
+10. [Changing colours, fonts and store settings](#10-changing-colours-fonts-and-store-settings)
+11. [Deploy to Vercel](#11-deploy-to-vercel)
+12. [Error monitoring (Sentry)](#12-error-monitoring-sentry)
+13. [Go-live checklist](#13-go-live-checklist)
+14. [Troubleshooting](#14-troubleshooting)
 
 ---
 
@@ -82,7 +83,11 @@ Never commit `.env.local`; git ignores it already.
 | `LEGAL_NAME` | for invoices | Your registered business name |
 | `BUSINESS_ADDRESS` | for invoices | Registered address (printed on invoices) |
 | `NEXT_PUBLIC_SENTRY_DSN` | optional | Sentry → **Project Settings → Client Keys (DSN)**. Monitoring is off while empty. |
-| `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` | optional | Only for readable stack traces in Sentry (section 11) |
+| `RESEND_API_KEY` | for stock alerts | [Resend](https://resend.com) → **API Keys**. Low-stock emails wait in the database until this and `ADMIN_ALERT_EMAIL` are set. |
+| `ADMIN_ALERT_EMAIL` | for stock alerts | Who receives low-stock emails. Several addresses: separate with commas. |
+| `ALERT_EMAIL_FROM` | optional | Sender on a domain verified in Resend, e.g. `YALUNE Stock <stock@your-domain.in>`. Empty = Resend's test sender, which can only email your own Resend account. |
+| `CRON_SECRET` | on Vercel | Any long random string. Protects the daily `/api/cron/stock-alerts` job (Vercel sends it automatically). |
+| `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` | optional | Only for readable stack traces in Sentry (section 12) |
 
 If Razorpay keys are missing, the checkout still works with **Cash on Delivery only**.
 After changing variables: restart `npm run dev`, or redeploy on Vercel.
@@ -112,8 +117,9 @@ In **SQL Editor → New query**, paste each file's **entire** contents and click
 | 9 | `supabase/09_restock_on_cancel.sql` | Puts stock back when an order is cancelled |
 | 10 | `supabase/10_products_price_check.sql` | Prices can never be negative |
 | 11 | `supabase/11_apply_order_stock_row_locks.sql` | Two orders can never both take the last piece |
+| 12 | `supabase/12_inventory.sql` | Inventory: stock ledger, 15-minute checkout holds, returns, staff role, audit log, low-stock alerts, SKUs (section 9) |
 
-All files are safe to run again. ⚠️ Always run them **in order**: on a new project run 1→11; on an existing one, run only the ones not yet applied.
+All files are safe to run again. ⚠️ Always run them **in order**: on a new project run 1→12; on an existing one, run only the ones not yet applied.
 
 **Tracking what has run:** from file 10 onwards, changes are also recorded in Supabase's migration history (**Database → Migrations**). For a complete history, you can baseline the whole schema once with the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started): `npx supabase login`, then `npx supabase link --project-ref <your-ref>` (asks for the database password), then `npx supabase db pull`. That writes the current schema to `supabase/migrations/`; put future changes there.
 
@@ -148,7 +154,7 @@ Supabase's built-in sender only sends a few emails per hour, so sign-ups **will 
 2. In Supabase, open **Authentication → Emails → SMTP Settings**, enable **Custom SMTP**, and enter the host, port, user and password.
 3. Set **Sender name** to `YALUNE` and **Sender email** to something like `hello@your-domain.in`.
 
-> The store itself does not send order emails yet. Razorpay emails a payment receipt. Order confirmation and shipping emails are on the go-live list (section 12).
+> The store itself does not send order emails yet. Razorpay emails a payment receipt. Order confirmation and shipping emails are on the go-live list (section 13).
 
 ---
 
@@ -169,6 +175,28 @@ The admin dashboard has:
 - **Messages & newsletter:** contact-form messages, plus the subscriber list to copy into your email tool.
 
 Customers can't make themselves admin; a database trigger blocks it.
+
+### 5a. Give your brother (or anyone helping) a staff account
+
+They sign up on the site like a customer, confirm their email, then you run:
+```sql
+update public.profiles set role = 'staff' where email = 'brother@example.com';
+```
+After a refresh they see **Overview, Inventory and Orders** in the admin.
+
+| | Staff | Admin (you) |
+|---|---|---|
+| See stock, orders, history | ✅ | ✅ |
+| Receive stock, record and process returns, weekly count | ✅ | ✅ |
+| Adjust stock | up to the staff limit (default 5 pieces) per change | any amount |
+| Change prices, create or delete products, change settings | ❌ | ✅ |
+| Change order status, mark COD collected | ❌ | ✅ |
+| Export history as CSV, read the audit log | ❌ | ✅ |
+
+These rules are enforced **by the database**, not just hidden buttons. To remove access:
+`update public.profiles set role = 'customer' where email = '…';`
+
+Every admin change (prices, products, colours, settings, roles, order status, reviews, CSV exports) is written to the `audit_log` table with who did it and when. Every stock change is in **Inventory → History**.
 
 ---
 
@@ -213,20 +241,26 @@ After activation:
 
 | Step | Who | Status |
 |---|---|---|
-| Customer places a COD order | Customer | **Confirmed**: the stock is reserved at once |
+| Customer places a COD order | Customer | **Confirmed**: the stock is taken at once (a `sale` in Inventory → History) |
 | You pack and hand it to the courier | Admin → order → *Shipped* | **Shipped** |
 | Courier delivers and collects cash/UPI | Admin → *Delivered*, then **Mark cash collected** | **Delivered**, payment **paid** |
-| Order cancelled before delivery | Admin → *Cancelled* | Stock is **put back automatically** (`09_restock_on_cancel.sql`) |
+| Order cancelled **before shipping** | Admin → *Cancelled* | Stock is **put back automatically** (a `cancellation` in History) |
+| Order cancelled **after shipping** (e.g. courier return / refused COD) | Admin → *Cancelled*, then **Record return** on the order | Stock comes back when you choose **Restock** in Inventory → Returns |
+| Delivered order sent back | **Record return** on the order | Restock or Damaged (section 9) |
 
-Online orders follow the same steps after **Paid**. Cancelling a paid order also puts the stock back, but **refunds are issued from the Razorpay dashboard**.
+Online orders follow the same steps after **Paid**. Cancelling a paid order also puts the stock back, but **refunds are issued from the Razorpay dashboard**. A delivered order can't be cancelled: record a return instead.
 
 ---
 
 ## 8. Products and photos
 
 **Adding products:** go to **Admin → Products → Add product**.
-1. Fill in the name, category, price in ₹ (including GST), description, dimensions, what fits, leather and hardware, and the first colour with its stock.
+1. Fill in the name, category, price in ₹ (including GST), description, dimensions, what fits, leather and hardware, and the first colour.
 2. After saving, add more colours and upload photos. Each photo can be "for every colour" or for one colour only.
+3. **Add stock** in **Inventory → Receive stock** (new colours always start at 0).
+
+**Colour prices:** a colour can have its own price (e.g. a rarer leather). Leave **Colour price** empty to use the model price.
+**SKUs** are created automatically as `YAL-<MODEL>-<COLOUR>` (e.g. `YAL-HERI-BOR` for the Héritage Tote in Bordeaux); you can change them on the product page.
 
 **Photo guidelines:**
 - **Ratio 4:5**, ideally **1600 × 2000 px**, on a **warm ivory background** (`#F5F1EB`), soft daylight, bag centred.
@@ -246,7 +280,79 @@ Online orders follow the same steps after **Paid**. Cancelling a paid order also
 
 ---
 
-## 9. Changing colours, fonts and store settings
+## 9. Inventory: stock, deliveries, returns and the weekly count
+
+Open **Admin → Inventory**. Stock is counted **per colour**. It changes **only** through the actions below, and each one is kept in **History** with who, when and why. Nobody (not even an admin, nor the database owner) can type a new stock number directly.
+
+**The dashboard** lists every bag × colour with:
+- **On hand:** pieces in the shop;
+- **Held:** pieces in someone's online checkout right now (held for 15 minutes);
+- **Available:** what customers can buy (on hand − held).
+
+**Low** means available is at or below your threshold (default **10**); **Out** means 0. Search by bag, colour or SKU, and filter by category or level.
+
+**What happens automatically**
+
+| Event | Stock |
+|---|---|
+| COD order placed | − at once (`sale`) |
+| Customer starts paying online | held for **15 minutes**; others can't buy those pieces |
+| Online payment succeeds | the hold becomes a `sale` |
+| Payment fails, or 15 minutes pass | the hold is released |
+| Order cancelled before shipping | + back (`cancellation`), never twice |
+| Two people buy the last piece at the same moment | one succeeds; the other is told *"Sorry, … just sold out"* |
+
+On the shop, each colour shows **"Only X left"** at 5 or fewer, and **Out of stock** (button disabled) at 0.
+If a payment arrives after its hold expired and the piece was sold meanwhile, the order is kept as paid and flagged in red on the dashboard and the order: refund it in Razorpay, or receive stock and ship.
+
+**Receive stock** (when a delivery arrives)
+1. **Inventory → Receive**.
+2. Choose the bag, then the colour.
+3. Enter the pieces counted and the **delivery note number** (required).
+4. Click **Add to stock**. It appears in History as *Received*.
+
+**Weekly count** (recommended every week)
+1. **Inventory → Adjust & count → Weekly count**.
+2. For each colour, enter what is physically on the shelf. Count pieces held for unpaid checkouts as on the shelf: they haven't left.
+3. If it matches, nothing is recorded. If not, the difference is saved as an *Adjustment* with "counted X, system said Y".
+4. Staff can correct up to the **staff limit** (default 5 pieces) at once; larger differences need you.
+
+**Other adjustments:**
+- **Add / remove** corrects mistakes and needs a reason.
+- **Damaged in storage** writes off pieces that can't be sold.
+
+**Returns**
+1. When a parcel comes back, open the order (**Orders → order**). Under **Parcel came back?**, choose the bag and the number of pieces, then **Record return**. This works for shipped, delivered or cancelled-after-shipping orders, never for more pieces than were sold.
+2. Inspect the bag, then in **Inventory → Returns** choose:
+   - **Restock:** back on sale (+ stock, *Return restocked*);
+   - **Damaged:** kept out of stock (no change).
+3. Refund the customer in Razorpay (online orders) as usual.
+
+**History and export:**
+- **Inventory → History** lists every movement, filtered by bag/colour, type, person and dates.
+- Admins can **Export CSV** with the same filters, for Excel or Google Sheets. Each export is logged.
+
+**Settings** (admin, at the bottom of the Stock page):
+- **Low-stock alert at:** the threshold for the *Low* badge and the email alert;
+- **Staff may adjust up to:** the largest change staff can make at once.
+
+**Low-stock email**
+1. Create a free [Resend](https://resend.com) account, verify your domain (or skip this while testing), and create an API key.
+2. Set `RESEND_API_KEY`, `ADMIN_ALERT_EMAIL` and (once your domain is verified) `ALERT_EMAIL_FROM`, then redeploy.
+
+You get one email when a colour drops to the threshold, and another when it sells out. Alerts made before the email was set up are sent once it is. A daily job (`vercel.json`, 09:00 IST) re-sends anything that failed. WhatsApp alerts can be added later; the alert table already has a channel for it.
+
+**For developers: tests.** Docker Desktop must be running.
+```bash
+npx supabase start        # once: local Supabase in Docker
+npm run test:db:setup     # rebuild the local database from supabase/01…12
+npm test                  # unit + database tests (sales, overselling, holds, cancellations, returns, adjustments, roles)
+```
+The test scripts refuse to touch any database that is not on your own computer.
+
+---
+
+## 10. Changing colours, fonts and store settings
 
 | What | Where |
 |---|---|
@@ -261,7 +367,7 @@ Online orders follow the same steps after **Paid**. Cancelling a paid order also
 
 ---
 
-## 10. Deploy to Vercel
+## 11. Deploy to Vercel
 
 1. At <https://vercel.com/new>, import `Shree0107/Bagora`. The framework is detected as Next.js.
 2. Add **all** environment variables from section 3 for **Production**, with `NEXT_PUBLIC_SITE_URL=https://your-domain.in`. Click **Deploy**.
@@ -283,7 +389,7 @@ If you add a new third-party script or image host, allow it in `next.config.ts` 
 
 ---
 
-## 11. Error monitoring (Sentry)
+## 12. Error monitoring (Sentry)
 
 1. Create a free Sentry account and a **Next.js** project. Copy the **DSN** into `NEXT_PUBLIC_SENTRY_DSN` on Vercel, then redeploy.
 2. Sentry now reports:
@@ -297,10 +403,12 @@ No customer data is sent: cookies, headers, user info and request bodies are all
 
 ---
 
-## 12. Go-live checklist
+## 13. Go-live checklist
 
 **Must do before accepting real orders**
-- [ ] Place one **COD** and one **Razorpay test** order. Check totals, the 5% discount, status and stock in Admin. Cancel the COD order and check the stock comes back.
+- [ ] Place one **COD** and one **Razorpay test** order. Check totals, the 5% discount, status and stock in Admin. Cancel the COD order and check the stock comes back (Inventory → History).
+- [ ] Do a first **weekly count** so the system matches the shelf, and set your low-stock threshold.
+- [ ] Set `RESEND_API_KEY`, `ADMIN_ALERT_EMAIL` and `CRON_SECRET` for low-stock emails.
 - [ ] Replace the sample catalogue (prices, dimensions, materials, descriptions) and all photos with your own.
 - [ ] **Legal disclosures** (Consumer Protection (E-Commerce) Rules, 2020 and Legal Metrology):
   - seller legal name and address, customer-care contact;
@@ -310,7 +418,7 @@ No customer data is sent: cookies, headers, user info and request bodies are all
 - [ ] Confirm the return window, damage window and refund wording in `shipping-returns` and `contact`.
 - [ ] **GST:** set `GSTIN`, `LEGAL_NAME` and `BUSINESS_ADDRESS`, and confirm the rate and invoice format with your CA. The current invoice has no sequential numbering, HSN code or CGST/SGST/IGST split.
 - [ ] Custom SMTP set up in Supabase, with branded templates (section 4).
-- [ ] Production Supabase with SQL 01–09 run, Razorpay **live** keys and webhook, Vercel env, domain and HTTPS.
+- [ ] Production Supabase with SQL 01–12 run, Razorpay **live** keys and webhook, Vercel env, domain and HTTPS.
 
 **Soon after launch**
 - [ ] Order emails: confirmation, shipped and an admin alert. Not built yet.
@@ -321,13 +429,17 @@ No customer data is sent: cookies, headers, user info and request bodies are all
 
 ---
 
-## 13. Troubleshooting
+## 14. Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | "YALUNE is almost ready" page | Supabase variables are missing in `.env.local` / Vercel. Restart or redeploy after adding them. |
 | Shop is empty | The SQL files weren't run (section 4b), products are hidden (*Visible in shop* off), or they have no price. |
-| `column … does not exist` / `relation "product_variants" does not exist` | A migration is missing. Run the next SQL file in order (07 → 11). |
+| `column … does not exist` / `relation "product_variants" does not exist` | A migration is missing. Run the next SQL file in order (07 → 12). |
+| "Stock can only change through inventory movements" | Expected: use Inventory → Receive / Adjust instead of editing the number. |
+| Staff gets "Staff can adjust up to N pieces" | An admin makes that change, or raises the staff limit on the Stock page. |
+| A colour can't be deleted | It has stock history. Untick **Active** to hide it instead. |
+| No low-stock emails | Check `RESEND_API_KEY` / `ADMIN_ALERT_EMAIL`. The Stock page shows each alert as *emailed*, *waiting* or *failed*. With Resend's test sender, only your own Resend address can receive mail. |
 | "Pay online" is greyed out | Razorpay variables are missing. COD still works. |
 | Payment succeeded but order still "Awaiting payment" | Check the Razorpay webhook URL and secret, and the webhook's delivery logs in Razorpay. Errors also appear in Sentry. |
 | Sign-up email never arrives | Set up custom SMTP (section 4e) and check spam. |

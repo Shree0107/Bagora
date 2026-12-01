@@ -59,8 +59,15 @@ const variantSchema = z.object({
   colourName: z.string().trim().min(1, "Colour name is required.").max(40),
   colourHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Choose a colour."),
   colourFamily: z.enum(FAMILIES),
-  sku: optionalText(40),
-  stock: z.coerce.number().int("Stock must be a whole number.").min(0).max(100000),
+  sku: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .max(40)
+    .refine((s) => s === "" || /^YAL-[A-Z0-9]+-[A-Z0-9]+$/.test(s), "SKU format: YAL-MODEL-COLOUR, e.g. YAL-HERI-BOR.")
+    .transform((s) => s || null),
+  // Empty = the model's price.
+  priceInr: z.union([z.literal("").transform(() => null), z.coerce.number().min(1, "Price must be at least ₹1.").max(1000000)]).nullable(),
   sortOrder: z.coerce.number().int().min(0).max(999).default(0),
   isActive: z.boolean(),
 });
@@ -164,10 +171,11 @@ export async function saveProductAction(_prev: FormState, formData: FormData): P
       colourHex: formData.get("colourHex"),
       colourFamily: formData.get("colourFamily"),
       sku: formData.get("sku") ?? "",
-      stock: formData.get("stock") ?? 0,
+      priceInr: "",
       sortOrder: 0,
       isActive: true,
     });
+    // New colours start at 0 pieces; stock is added with Inventory → Receive stock.
     if (first.success) {
       const f = first.data;
       await supabase.from("product_variants").insert({
@@ -176,7 +184,6 @@ export async function saveProductAction(_prev: FormState, formData: FormData): P
         colour_hex: f.colourHex,
         colour_family: f.colourFamily,
         sku: f.sku,
-        stock: f.stock,
         sort_order: 0,
       });
     }
@@ -209,7 +216,7 @@ export async function saveVariantAction(_prev: FormState, formData: FormData): P
     colourHex: formData.get("colourHex"),
     colourFamily: formData.get("colourFamily"),
     sku: formData.get("sku") ?? "",
-    stock: formData.get("stock"),
+    priceInr: formData.get("priceInr") ?? "",
     sortOrder: formData.get("sortOrder") || 0,
     isActive: formData.get("isActive") === "on",
   });
@@ -220,7 +227,7 @@ export async function saveVariantAction(_prev: FormState, formData: FormData): P
     colour_hex: v.colourHex,
     colour_family: v.colourFamily,
     sku: v.sku,
-    stock: v.stock,
+    price_inr_paise: v.priceInr === null ? null : Math.round(v.priceInr * 100),
     sort_order: v.sortOrder,
     is_active: v.isActive,
   };
@@ -246,7 +253,14 @@ export async function deleteVariantAction(formData: FormData) {
     .select("id", { count: "exact", head: true })
     .eq("product_id", productId);
   if ((count ?? 0) <= 1) redirect(`/admin/products/${productId}/edit?error=${encodeURIComponent("A bag needs at least one colour.")}`);
-  await supabase.from("product_variants").delete().eq("id", id);
+  const { error } = await supabase.from("product_variants").delete().eq("id", id);
+  if (error) {
+    const msg =
+      error.code === "23503"
+        ? "This colour has stock history (receipts, sales or returns), so it can't be deleted. Untick Active to hide it instead."
+        : error.message;
+    redirect(`/admin/products/${productId}/edit?error=${encodeURIComponent(msg)}`);
+  }
   revalidatePath("/", "layout");
   redirect(`/admin/products/${productId}/edit?saved=1`);
 }
@@ -256,13 +270,20 @@ export async function deleteProductAction(formData: FormData) {
   const id = z.uuid().parse(formData.get("id"));
   const supabase = await createClient();
 
-  // Remove uploaded files from Storage (sample /products/... images are left alone).
   const { data: images } = await supabase.from("product_images").select("url").eq("product_id", id);
-  const paths = (images ?? []).map((i) => storagePathFromUrl(i.url)).filter((p): p is string => Boolean(p));
-  if (paths.length > 0) await supabase.storage.from(PRODUCT_IMAGES_BUCKET).remove(paths);
 
   const { error } = await supabase.from("products").delete().eq("id", id);
-  if (error) throw new Error(error.message);
+  if (error) {
+    const msg =
+      error.code === "23503"
+        ? "This bag has stock history (receipts, sales or returns), so it can't be deleted. Untick \"Visible in shop\" to hide it instead."
+        : error.message;
+    redirect(`/admin/products/${id}/edit?error=${encodeURIComponent(msg)}`);
+  }
+
+  // Only now remove its uploaded files (sample /products/... images are left alone).
+  const paths = (images ?? []).map((i) => storagePathFromUrl(i.url)).filter((p): p is string => Boolean(p));
+  if (paths.length > 0) await supabase.storage.from(PRODUCT_IMAGES_BUCKET).remove(paths);
 
   revalidatePath("/", "layout");
   redirect("/admin/products?deleted=1");

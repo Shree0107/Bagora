@@ -2,6 +2,8 @@ import "server-only";
 import type { Payments } from "razorpay/dist/types/payments";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getRazorpay } from "@/lib/razorpay";
+import { after } from "next/server";
+import { flushStockAlerts } from "@/lib/stock-alerts";
 
 /**
  * Server-side Razorpay payment confirmation shared by the webhook and the
@@ -61,19 +63,26 @@ export async function confirmRazorpayPayment(orderId: string, paymentId: string)
     p_payment_method: payment.method ?? null,
   });
   if (error) throw new Error(`confirm_order_payment failed for order ${orderId}: ${error.message}`);
+  after(() => flushStockAlerts().catch(() => {}));
   return "paid";
 }
 
-/** A payment attempt failed. The order stays open so the customer can retry. */
+/**
+ * A payment attempt failed. The order stays open so the customer can retry,
+ * but its stock hold is released so other shoppers can buy those pieces
+ * (a retry that succeeds still becomes a sale if the pieces are there).
+ */
 export async function markPaymentFailed(orderId: string): Promise<void> {
-  await createAdminClient()
+  const admin = createAdminClient();
+  await admin
     .from("orders")
     .update({ payment_status: "failed" })
     .eq("id", orderId)
     .in("payment_status", ["pending", "failed"]);
+  await admin.rpc("release_order_reservations", { p_order_id: orderId });
 }
 
-/** Checkout expired / abandoned: cancel the order if it was never paid. */
+/** Checkout expired / abandoned: cancel the order if it was never paid (the cancel releases its hold). */
 export async function cancelUnpaidOrder(orderId: string): Promise<void> {
   await createAdminClient()
     .from("orders")

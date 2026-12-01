@@ -5,6 +5,7 @@ const alias = { "@": fileURLToPath(new URL("./src", import.meta.url)) };
 
 export default defineConfig({
   test: {
+    fileParallelism: false,
     projects: [
       {
         resolve: { alias },
@@ -18,7 +19,6 @@ export default defineConfig({
           environment: "node",
           testTimeout: 30_000,
           hookTimeout: 30_000,
-          fileParallelism: false,
         },
       },
     ],

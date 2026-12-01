@@ -16,7 +16,7 @@ const lineSchema = z.object({
 const linesSchema = z.array(lineSchema).max(50);
 
 const PRODUCT_SELECT =
-  "*, product_images(id, url, alt, sort_order, variant_id), product_variants(id, colour_name, colour_hex, colour_family, stock, sort_order, is_active)" as const;
+  "*, product_images(id, url, alt, sort_order, variant_id), product_variants(id, colour_name, colour_hex, colour_family, stock:available, price_inr_paise, sort_order, is_active)" as const;
 
 /** Server Actions for the cart. Saved carts (logged in) live in cart_items. */
 
@@ -144,7 +144,7 @@ export async function getCartDetailsAction(lines: CartLine[]): Promise<CartLineD
   return parsed.flatMap((l) => {
     const p = products.get(l.productId);
     const v = variantOf(p, l.variantId);
-    const price = p ? priceFor(p) : null;
+    const price = p && v ? priceFor(p, v) : null;
     if (!p || !v || price === null) return [];
     return [
       {

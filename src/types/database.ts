@@ -6,7 +6,7 @@
  *   npx supabase gen types typescript --project-id <ref> > src/types/database.ts
  */
 
-export type UserRole = "customer" | "admin";
+export type UserRole = "customer" | "staff" | "admin";
 export type OrderStatus = "pending" | "confirmed" | "paid" | "shipped" | "delivered" | "cancelled";
 export type DbMarket = "in";
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled" | "refunded";
@@ -23,6 +23,8 @@ export type ColourFamily =
   | "pink"
   | "other";
 export type ReviewStatus = "published" | "hidden";
+export type MovementType = "purchase_receipt" | "sale" | "cancellation" | "return_restock" | "damaged" | "adjustment";
+export type ReturnStatus = "pending" | "restocked" | "damaged";
 
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
@@ -106,7 +108,7 @@ export type Database = {
             description: string;
             /** INR paise, GST included. null = not for sale. */
             price_inr_paise: number | null;
-            /** Sum of active variant stock (kept in sync by a trigger). */
+            /** Sum of active colours' AVAILABLE stock (kept in sync by a trigger). */
             stock: number;
             is_active: boolean;
             is_featured: boolean;
@@ -151,8 +153,17 @@ export type Database = {
           colour_name: string;
           colour_hex: string;
           colour_family: ColourFamily;
-          sku: string | null;
+          sku: string;
+          /** Pieces in the shop. Changes only through inventory_movements. */
+          stock_on_hand: number;
+          /** Pieces held by online checkouts (15 min). */
+          reserved_quantity: number;
+          /** stock_on_hand − reserved_quantity (generated). */
+          available: number;
+          /** Legacy read-only alias of stock_on_hand. Prefer the columns above. */
           stock: number;
+          /** Colour's own price (paise). null = the model's price. */
+          price_inr_paise: number | null;
           sort_order: number;
           is_active: boolean;
           updated_at: string;
@@ -164,7 +175,7 @@ export type Database = {
           colour_hex?: string;
           colour_family?: ColourFamily;
           sku?: string | null;
-          stock?: number;
+          price_inr_paise?: number | null;
           sort_order?: number;
           is_active?: boolean;
         };
@@ -173,7 +184,7 @@ export type Database = {
           colour_hex?: string;
           colour_family?: ColourFamily;
           sku?: string | null;
-          stock?: number;
+          price_inr_paise?: number | null;
           sort_order?: number;
           is_active?: boolean;
         };
@@ -292,6 +303,8 @@ export type Database = {
           razorpay_order_id: string | null;
           razorpay_payment_id: string | null;
           checkout_key: string | null;
+          /** A paid order found its stock already gone: refund or restock by hand. */
+          stock_conflict: boolean;
         };
         Insert: {
           id?: string;
@@ -412,6 +425,175 @@ export type Database = {
           },
         ];
       };
+      store_settings: {
+        Row: {
+          id: boolean;
+          low_stock_threshold: number;
+          staff_adjust_limit: number;
+          reservation_minutes: number;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        Insert: { id?: boolean };
+        Update: { low_stock_threshold?: number; staff_adjust_limit?: number; reservation_minutes?: number };
+        Relationships: [];
+      };
+      inventory_movements: {
+        Row: {
+          id: number;
+          variant_id: string;
+          quantity: number;
+          type: MovementType;
+          balance_after: number;
+          reference: string | null;
+          reason: string | null;
+          order_id: string | null;
+          return_id: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: { variant_id: string; quantity: number; type: MovementType; balance_after: number };
+        Update: Record<string, never>;
+        Relationships: [
+          {
+            foreignKeyName: "inventory_movements_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "product_variants";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "inventory_movements_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "inventory_movements_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      stock_alerts: {
+        Row: {
+          id: number;
+          variant_id: string;
+          kind: "low" | "out";
+          balance: number;
+          threshold: number;
+          channel: "email" | "whatsapp";
+          created_at: string;
+          sent_at: string | null;
+          error: string | null;
+        };
+        Insert: { variant_id: string; kind: "low" | "out"; balance: number; threshold: number };
+        Update: { sent_at?: string | null; error?: string | null };
+        Relationships: [
+          {
+            foreignKeyName: "stock_alerts_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "product_variants";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      stock_reservations: {
+        Row: {
+          id: number;
+          order_id: string;
+          variant_id: string;
+          quantity: number;
+          status: "active" | "consumed" | "released";
+          expires_at: string;
+          created_at: string;
+          released_at: string | null;
+        };
+        Insert: { order_id: string; variant_id: string; quantity: number; expires_at: string };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
+      order_returns: {
+        Row: {
+          id: string;
+          order_id: string;
+          order_item_id: string;
+          variant_id: string;
+          quantity: number;
+          status: ReturnStatus;
+          note: string | null;
+          decision_note: string | null;
+          created_by: string | null;
+          created_at: string;
+          processed_by: string | null;
+          processed_at: string | null;
+        };
+        Insert: { order_id: string; order_item_id: string; variant_id: string; quantity: number };
+        Update: Record<string, never>;
+        Relationships: [
+          {
+            foreignKeyName: "order_returns_order_id_fkey";
+            columns: ["order_id"];
+            isOneToOne: false;
+            referencedRelation: "orders";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_returns_order_item_id_fkey";
+            columns: ["order_item_id"];
+            isOneToOne: false;
+            referencedRelation: "order_items";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_returns_variant_id_fkey";
+            columns: ["variant_id"];
+            isOneToOne: false;
+            referencedRelation: "product_variants";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_returns_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "order_returns_processed_by_fkey";
+            columns: ["processed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      audit_log: {
+        Row: {
+          id: number;
+          actor: string | null;
+          action: string;
+          entity: string;
+          entity_id: string | null;
+          details: Json;
+          created_at: string;
+        };
+        Insert: { action: string; entity: string };
+        Update: Record<string, never>;
+        Relationships: [
+          {
+            foreignKeyName: "audit_log_actor_fkey";
+            columns: ["actor"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       newsletter_subscribers: {
         Row: Timestamps & { id: string; email: string; source: string };
         Insert: { id?: string; email: string; source?: string };
@@ -443,6 +625,30 @@ export type Database = {
     Views: { [_ in never]: never };
     Functions: {
       is_admin: { Args: Record<string, never>; Returns: boolean };
+      is_staff: { Args: Record<string, never>; Returns: boolean };
+      reserve_order_stock: { Args: { p_order_id: string }; Returns: string };
+      release_order_reservations: { Args: { p_order_id: string }; Returns: number };
+      release_expired_reservations: { Args: Record<string, never>; Returns: number };
+      receive_stock: {
+        Args: { p_variant_id: string; p_quantity: number; p_delivery_note: string; p_reason?: string | null };
+        Returns: number;
+      };
+      adjust_stock: { Args: { p_variant_id: string; p_delta: number; p_reason: string }; Returns: number };
+      count_stock: { Args: { p_variant_id: string; p_counted: number; p_reason?: string }; Returns: number };
+      write_off_damaged: { Args: { p_variant_id: string; p_quantity: number; p_reason: string }; Returns: number };
+      create_return: { Args: { p_order_item_id: string; p_quantity: number; p_note?: string | null }; Returns: string };
+      process_return: {
+        Args: { p_return_id: string; p_decision: "restock" | "damaged"; p_note?: string | null };
+        Returns: string;
+      };
+      log_admin_action: {
+        Args: { p_action: string; p_entity: string; p_entity_id?: string | null; p_details?: Json };
+        Returns: undefined;
+      };
+      inventory_ledger_mismatches: {
+        Args: Record<string, never>;
+        Returns: { variant_id: string; sku: string; stock_on_hand: number; ledger_sum: number }[];
+      };
       has_purchased: { Args: { p_product_id: string }; Returns: boolean };
       confirm_order_payment: {
         Args: {
@@ -486,11 +692,18 @@ export type OrderItem = Row<"order_items">;
 export type Review = Row<"reviews">;
 export type ContactMessage = Row<"contact_messages">;
 export type NewsletterSubscriber = Row<"newsletter_subscribers">;
+export type InventoryMovement = Row<"inventory_movements">;
+export type OrderReturn = Row<"order_returns">;
+export type StoreSettings = Row<"store_settings">;
+export type StockAlert = Row<"stock_alerts">;
 
 export type VariantSummary = Pick<
   ProductVariant,
-  "id" | "colour_name" | "colour_hex" | "colour_family" | "stock" | "sort_order" | "is_active"
->;
+  "id" | "colour_name" | "colour_hex" | "colour_family" | "sort_order" | "is_active" | "price_inr_paise"
+> & {
+  /** Pieces a shopper can buy now (selected as `stock:available`). */
+  stock: number;
+};
 
 /** A product joined with its images, colour variants and (optionally) its category. */
 export type ProductWithImages = Product & {

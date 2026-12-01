@@ -31,7 +31,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
 
   const colourParam = (await searchParams).colour;
   const variant = pickVariant(product, typeof colourParam === "string" ? colourParam : null);
-  const price = priceFor(product);
+  const price = priceFor(product, variant);
   const user = await getCurrentUser();
 
   const [{ reviews, average }, look, profile, canReview] = await Promise.all([
@@ -63,7 +63,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
           name: `${product.name}, ${v.colour_name}`,
           url: `${url}?colour=${slugColour(v.colour_name)}`,
           priceCurrency: "INR",
-          price: (price / 100).toFixed(2),
+          price: ((priceFor(product, v) ?? price) / 100).toFixed(2),
           availability: v.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
           itemCondition: "https://schema.org/NewCondition",
           color: v.colour_name,
@@ -115,6 +115,7 @@ export default async function ProductPage({ params, searchParams }: PageProps<"/
             colour_name: v.colour_name,
             colour_hex: v.colour_hex,
             stock: v.stock,
+            price: priceFor(product, v),
             slug: slugColour(v.colour_name),
           }))}
           initialVariantId={variant?.id ?? null}

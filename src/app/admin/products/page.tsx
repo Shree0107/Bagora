@@ -39,7 +39,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
               <th className="py-3 pr-4 font-medium">Product</th>
               <th className="py-3 pr-4 font-medium">Category</th>
               <th className="py-3 pr-4 font-medium">Price</th>
-              <th className="py-3 pr-4 font-medium">Stock</th>
+              <th className="py-3 pr-4 font-medium">Available</th>
               <th className="py-3 pr-4 font-medium">Status</th>
               <th className="py-3" />
             </tr>
@@ -64,7 +64,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                   <td className="py-3 pr-4 tabular-nums">
                     {p.price_inr_paise === null ? <span className="text-muted">Not for sale</span> : formatMoney(p.price_inr_paise)}
                   </td>
-                  <td className={`py-3 pr-4 tabular-nums ${p.stock <= 3 ? "text-danger" : ""}`}>{p.stock}</td>
+                  <td className={`py-3 pr-4 tabular-nums ${p.stock <= 0 ? "text-danger" : ""}`}>{p.stock}</td>
                   <td className="py-3 pr-4 text-xs">
                     {p.is_active ? <span className="text-success">Visible</span> : <span className="text-muted">Hidden</span>}
                     {p.is_featured && <span className="ml-2 text-cognac">Featured</span>}

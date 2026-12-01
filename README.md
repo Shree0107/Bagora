@@ -19,7 +19,15 @@ Built with **Next.js 16** (App Router) · **Supabase** (Postgres, Auth, Storage,
   - **pay online with 5% off** (UPI, cards, netbanking, wallets) or **Cash on Delivery**.
 - **Payments are verified server-side:** Razorpay signature checks, amount re-checks, and a webhook; checkout is idempotent.
 - **Accounts:** order history with a status timeline, a GST invoice (once the GST settings are set), and order tracking by order number and email.
-- **Admin:** products, colours and stock, photos, orders (ship, cancel with automatic restock, mark COD cash collected), review moderation, contact messages and newsletter.
+- **Admin:** products, colours (with optional colour prices), photos, orders (ship, cancel with automatic restock, mark COD cash collected), review moderation, contact messages and newsletter.
+- **Inventory** (admin + staff, mobile-friendly):
+  - a stock ledger is the only way stock changes;
+  - sales, cancellations and returns are recorded automatically;
+  - 15-minute holds during online payment, and no overselling, even when two people buy the last piece at once;
+  - receive stock, weekly count and adjustments with reasons, returns (Restock / Damaged);
+  - history with CSV export, low-stock email alerts (Resend);
+  - an audit log;
+  - a staff role limited by the database itself.
 - **Content:** Our story, Contact & FAQ, Shipping & returns, Privacy, Terms, a 404 page, and a WhatsApp button.
 - **SEO and performance:**
   - metadata and Open Graph;
@@ -35,7 +43,8 @@ src/app/            Pages and API routes (shop, products, cart, checkout, accoun
 src/components/     UI by area: layout, home, product, cart, checkout, order, content, admin, ui
 src/lib/            Data access, cart, payments, Razorpay, config, markets (₹/GST), shipping, address rules, actions
 src/types/          Database types
-supabase/           SQL migrations: run 01 → 09 in order
+supabase/           SQL migrations: run 01 → 12 in order
+tests/db/           Database integration tests (local Supabase in Docker)
 scripts/            Image optimisation and brand-asset generation
 images/             Source product photos (optimised into public/products)
 ```
@@ -47,6 +56,7 @@ images/             Source product photos (optimised into public/products)
 | `npm run dev` | Local development at http://localhost:3000 |
 | `npm run build` / `npm start` | Production build / run |
 | `npm run typecheck` · `npm run lint` | Checks |
+| `npm test` | Unit + database tests (needs Docker: `npx supabase start`, then `npm run test:db:setup`) |
 | `npm run images` | Optimise source photos → `public/products/*.webp` |
 | `npm run brand` | Regenerate icons and the social-share image |
 

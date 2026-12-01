@@ -104,13 +104,12 @@ export function ProductForm({
             </div>
           </div>
           <div>
-            <label htmlFor="stock" className={label}>Stock</label>
-            <input id="stock" name="stock" type="number" min={0} step="1" defaultValue={0} className={input} />
-          </div>
-          <div>
             <label htmlFor="sku" className={label}>SKU (optional)</label>
-            <input id="sku" name="sku" className={input} />
+            <input id="sku" name="sku" placeholder="Automatic, e.g. YAL-HERI-BOR" className={`${input} uppercase`} />
           </div>
+          <p className="text-sm text-muted sm:col-span-2">
+            The colour starts with 0 pieces. After saving, add stock in Inventory → Receive stock.
+          </p>
         </fieldset>
       )}
 
