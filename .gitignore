@@ -53,3 +53,6 @@ supabase/.branches
 
 # Impeccable working captures (not source)
 .impeccable/review*/
+
+# Internal security/database audit reports: keep local, never publish
+/database-audit/

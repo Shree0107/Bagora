@@ -2,14 +2,33 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 
-/** Routes that need a logged-in user. */
-const PROTECTED_PREFIXES = ["/account", "/admin", "/checkout"];
+/** Routes that need a logged-in user (logged-out visitors go to /login). */
+const PROTECTED_PREFIXES = ["/account", "/checkout"];
+
+/**
+ * The admin area. Anyone who is not admin/staff (logged in or not) gets a
+ * plain 404, exactly like a page that does not exist, so it is never
+ * advertised. Pages and Server Actions check the role again, and the
+ * database enforces it with RLS.
+ */
+const HIDDEN_PREFIXES = ["/admin", "/api/admin"];
+
+function isUnder(pathname: string, prefixes: string[]) {
+  let path = pathname;
+  try {
+    path = decodeURIComponent(pathname);
+  } catch {
+    // keep the raw path
+  }
+  path = path.toLowerCase();
+  return prefixes.some((p) => path === p || path.startsWith(`${p}/`));
+}
 
 /**
  * Runs on every page request (see src/proxy.ts):
  *  1. refreshes the Supabase auth session cookie if it expired
- *  2. sends logged-out visitors away from protected pages
- * Admin ROLE checks happen in app/admin/layout.tsx (and in RLS).
+ *  2. hides the admin area from everyone but the shop team
+ *  3. sends logged-out visitors away from protected pages
  */
 export async function updateSession(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -42,6 +61,30 @@ export async function updateSession(request: NextRequest) {
   const isLoggedIn = Boolean(data?.claims?.sub);
 
   const { pathname, search } = request.nextUrl;
+
+  if (isUnder(pathname, HIDDEN_PREFIXES)) {
+    let team = false;
+    if (isLoggedIn) {
+      // RLS lets a user read only their own profile.
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", data!.claims!.sub as string)
+        .maybeSingle();
+      team = profile?.role === "admin" || profile?.role === "staff";
+    }
+    if (!team) {
+      const hidden = pathname.toLowerCase().startsWith("/api/")
+        ? new NextResponse("Not found", { status: 404 })
+        : NextResponse.rewrite(new URL("/_not-found", request.url), { status: 404 });
+      response.cookies.getAll().forEach((c) => hidden.cookies.set(c));
+      hidden.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return hidden;
+    }
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
+
   if (!isLoggedIn && PROTECTED_PREFIXES.some((p) => pathname.startsWith(p))) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";

@@ -86,7 +86,7 @@ Never commit `.env.local`; git ignores it already.
 | `RESEND_API_KEY` | for stock alerts | [Resend](https://resend.com) → **API Keys**. Low-stock emails wait in the database until this and `ADMIN_ALERT_EMAIL` are set. |
 | `ADMIN_ALERT_EMAIL` | for stock alerts | Who receives low-stock emails. Several addresses: separate with commas. |
 | `ALERT_EMAIL_FROM` | optional | Sender on a domain verified in Resend, e.g. `YALUNE Stock <stock@your-domain.in>`. Empty = Resend's test sender, which can only email your own Resend account. |
-| `CRON_SECRET` | on Vercel | Any long random string. Protects the daily `/api/cron/stock-alerts` job (Vercel sends it automatically). |
+| `CRON_SECRET` | on Vercel | A random string of **at least 16 characters** (e.g. `openssl rand -hex 32`). Protects the daily `/api/cron/stock-alerts` job (Vercel sends it automatically). |
 | `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT` | optional | Only for readable stack traces in Sentry (section 12) |
 
 If Razorpay keys are missing, the checkout still works with **Cash on Delivery only**.
@@ -118,8 +118,9 @@ In **SQL Editor → New query**, paste each file's **entire** contents and click
 | 10 | `supabase/10_products_price_check.sql` | Prices can never be negative |
 | 11 | `supabase/11_apply_order_stock_row_locks.sql` | Two orders can never both take the last piece |
 | 12 | `supabase/12_inventory.sql` | Inventory: stock ledger, 15-minute checkout holds, returns, staff role, audit log, low-stock alerts, SKUs (section 9) |
+| 13 | `supabase/13_security_hardening.sql` | Removes table privileges the site never needs; reviews can only be edited by buyers; one payment ↔ one order |
 
-All files are safe to run again. ⚠️ Always run them **in order**: on a new project run 1→12; on an existing one, run only the ones not yet applied.
+All files are safe to run again. ⚠️ Always run them **in order**: on a new project run 1→13; on an existing one, run only the ones not yet applied.
 
 **Tracking what has run:** from file 10 onwards, changes are also recorded in Supabase's migration history (**Database → Migrations**). For a complete history, you can baseline the whole schema once with the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started): `npx supabase login`, then `npx supabase link --project-ref <your-ref>` (asks for the database password), then `npx supabase db pull`. That writes the current schema to `supabase/migrations/`; put future changes there.
 
@@ -404,6 +405,18 @@ No customer data is sent: cookies, headers, user info and request bodies are all
 ---
 
 ## 13. Go-live checklist
+
+**Security (do these first)**
+- [ ] Make the GitHub repository **private**: GitHub → the repo → Settings → General → Danger Zone → Change visibility. Vercel keeps deploying from a private repo.
+- [ ] **Razorpay webhook secret:** use a long random value (e.g. `openssl rand -hex 32`). Set it in Razorpay → Webhooks **and** as `RAZORPAY_WEBHOOK_SECRET` on Vercel and in `.env.local`.
+- [ ] Supabase → Authentication → **Settings / Policies**:
+  - turn on **Leaked password protection**;
+  - set the minimum password length to **8**;
+  - keep **Confirm email** on.
+- [ ] Supabase → Authentication → **URL Configuration**: list only your own domain(s) under Redirect URLs.
+- [ ] If old Stripe keys are still in `.env.local` or on Vercel, delete them there and **roll them** in the Stripe dashboard. The store no longer uses Stripe.
+- [ ] Run `supabase/13_security_hardening.sql` (removes unneeded table privileges, closes a review-editing gap).
+- [ ] Never share `SUPABASE_SECRET_KEY`, `RAZORPAY_KEY_SECRET`, `RESEND_API_KEY` or `CRON_SECRET`. If one leaks, roll it at the provider and update Vercel.
 
 **Must do before accepting real orders**
 - [ ] Place one **COD** and one **Razorpay test** order. Check totals, the 5% discount, status and stock in Admin. Cancel the COD order and check the stock comes back (Inventory → History).

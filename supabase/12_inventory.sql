@@ -1272,6 +1272,16 @@ exception when others then
   raise notice 'pg_cron not scheduled (%). Expired holds are still released at every checkout.', sqlerrm;
 end $$;
 
+-- ---------------------------------------------------------------------------
+-- 12. Trigger-only functions are never called through the API (triggers still fire)
+-- ---------------------------------------------------------------------------
+revoke execute on function public.audit_row_change()    from public, anon, authenticated;
+revoke execute on function public.guard_variant_stock() from public, anon, authenticated;
+revoke execute on function public.restock_on_cancel()   from public, anon, authenticated;
+revoke execute on function public.sync_product_stock()  from public, anon, authenticated;
+revoke execute on function public.handle_new_user()     from public, anon, authenticated;
+revoke execute on function public.suggest_sku(uuid, text, uuid) from public, anon;
+
 -- =============================================================================
 -- Checks (run separately):
 --   select * from public.inventory_ledger_mismatches();   -- expect no rows

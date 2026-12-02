@@ -247,6 +247,7 @@ const en = {
   "auth.err.mismatch": "Passwords do not match.",
   "auth.err.expired": "Your reset link has expired. Please request a new one.",
   "auth.err.generic": "Something went wrong. Please try again.",
+  "auth.err.tooMany": "Too many attempts. Please wait a few minutes and try again.",
   "auth.almostThere": "Almost there! Check your email and click the link to confirm your account.",
   "auth.resetSent": "If an account exists for that email, a reset link is on its way.",
 

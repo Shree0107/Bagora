@@ -10,35 +10,35 @@
     "images": "node scripts/optimize-images.mjs",
     "brand": "node scripts/brand-assets.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:unit": "vitest run --project unit",
-    "test:db": "vitest run --project db",
+    "test": "node scripts/vitest.mjs run",
+    "test:unit": "node scripts/vitest.mjs run --project unit",
+    "test:db": "node scripts/vitest.mjs run --project db",
     "test:db:setup": "node scripts/test-db.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "@sentry/nextjs": "^11.19.0",
+    "@sentry/nextjs": "^11.21.0",
     "@supabase/ssr": "^0.12.7",
-    "@supabase/supabase-js": "^2.119.0",
+    "@supabase/supabase-js": "^2.120.0",
     "gsap": "^3.15.1",
     "next": "16.4.6",
     "razorpay": "^2.9.8",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@tailwindcss/turbopack": "^4.3.5",
+    "@types/node": "^24.19.4",
     "@types/pg": "^8.23.1",
-    "@types/react": "^19",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "pg": "^8.23.1",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

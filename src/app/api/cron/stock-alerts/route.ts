@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cronSecret } from "@/lib/env";
@@ -10,7 +11,9 @@ import { flushStockAlerts } from "@/lib/stock-alerts";
  */
 export async function GET(request: Request) {
   const secret = cronSecret();
-  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
+  const given = Buffer.from(request.headers.get("authorization") ?? "");
+  const expected = Buffer.from(`Bearer ${secret ?? ""}`);
+  if (!secret || secret.length < 16 || given.length !== expected.length || !timingSafeEqual(given, expected)) {
     return new NextResponse("Not found", { status: 404 });
   }
   const { data: released, error } = await createAdminClient().rpc("release_expired_reservations");
